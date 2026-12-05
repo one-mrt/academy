@@ -38,7 +38,7 @@ use Lang\Main\Iblock\Util as Data;
                     <div class="w-100 d-f fd-c rg-24 fg-1">
                         <time class="f-12 lg:f-14 c-6B7B99"><?=FormatDate('j F Y', $blog->getActiveFrom());?></time>
 
-                        <div class="lg:f-18 xl:f-20 ff-ud tt-l ftw-5 lh-1"><?=$blog->getName()?></div>
+                        <div class="<?=comp::get("titleNewsPreview")?>"><?=$blog->getName()?></div>
 
                         <?if(!empty($blog->getPreviewText())):?>
                             <div class="f-12 lg:f-14"><?=$blog->getPreviewText()?></div>

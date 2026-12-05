@@ -5,6 +5,7 @@ $APPLICATION->SetTitle("Главная");
 use Bitrix\Im\Chat;
 use Bitrix\Main\Loader;
 use Bitrix\Im\V2\Chat as v2Chat;
+use Bitrix\Im\V2\Message;
 use Bitrix\Main\UserTable;
 use Bitrix\Sale\Order as bxOrder;
 use Bitrix\Sale\OrderBase;
@@ -17,9 +18,112 @@ use Lang\Academy\Order;
 use Bitrix\Main\ORM\EventManager;
 use Bitrix\Main\ORM\Data\DataManager;
 
+
+use Bitrix\Main\ORM\Query\Join;
+use Bitrix\Main\ORM\Query\Query;
+use Bitrix\Main\ORM\Fields\Relations\Reference;
+use Bitrix\Main\Type\DateTime;
+
 Loader::includeModule('im');
 Loader::includeModule('sale');
 Loader::includeModule('lang.academy');
+
+// =========================
+
+
+// $messageId = \CIMChat::AddMessage([
+//     'TO_CHAT_ID'   => "154",
+//     'FROM_USER_ID' => 1,
+//     'MESSAGE'      => '<a class="d-f" href="/">Кнопка</a>',
+//     'MESSAGE_OUT'      => '<a class="d-f" href="/">Кнопка</a>',
+// ]);
+
+// $keyboard = [
+//     [
+//         'TEXT' => '№155',
+//         'LINK' => '/lk/order/185-khromaya-loshad/',
+//         'BG_COLOR' => '#724A98',
+//         'TEXT_COLOR' => '#FFF',
+//         'DISPLAY' => 'LINE'
+//     ],
+//     // ['TEXT' => 'Ещё кнопка',   'LINK' => 'https://example.ru/other/'],
+//     // ['TYPE' => 'NEWLINE'], // перенос на новую строку
+//     // ['TEXT' => 'В одну строку с соседкой', 'LINK' => 'https://example.ru/', 'DISPLAY' => 'LINE'],
+// ];
+
+// $chat = v2Chat::getInstance(154);
+// $message = (new Message())
+//     ->setChat($chat)
+//     ->setAuthorId(7)
+//     ->setMessage('[url=https://work.acm.tw1.su/experts/acmhelp/]Мария Ковалева[/url] создал(а) заказ [url=/lk/order/185-khromaya-loshad/]№185[/url]')
+//     ->setKeyboard($keyboard);
+
+// $result = $chat->sendMessage($message);
+
+// if (!$result->isSuccess()) {
+//     error_log('Send failed: ' . implode(', ', $result->getErrorMessages()));
+//     return null;
+// } else {
+//     echo '<pre>', print_r($result->getMessageId(), 1), '</pre>';
+// }
+
+// $chat = v2Chat::getInstance(154);
+// $message = $chat->getMessage(2098);
+// // $result = $chat->pinMessage((int)2098);
+
+// $result = $message->pin();
+// if (!$result->isSuccess()) {
+//     error_log('Pin failed: ' . implode(', ', $result->getErrorMessages()));
+//     return false;
+// }
+
+// if(!function_exists('curlPostTng'))
+// {
+//     function curlPostTng($url = "", $json = [])
+//     {
+//         $serverTng = "https://https://register.luciano.ru/staffapi";
+//         $url = "{$serverTng}{$url}";
+
+//         $headers = [];
+//         $headers[]  = 'Content-Type: application/json';
+//         $JSON = json_encode($json);
+//         $curl = curl_init();
+
+//         // echo $url;
+            
+//         curl_setopt($curl, CURLOPT_URL, $url);
+//         curl_setopt($curl, CURLOPT_POSTFIELDS, $JSON);
+//         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+//         curl_setopt($curl, CURLOPT_ENCODING, '');
+//         curl_setopt($curl, CURLOPT_MAXREDIRS, 10);
+//         curl_setopt($curl, CURLOPT_TIMEOUT, 0);
+//         curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true);
+//         curl_setopt($curl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
+//         curl_setopt($curl, CURLOPT_CUSTOMREQUEST, 'POST');
+//         curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+
+//         $returnJson = curl_exec($curl);
+//         // curl_close($curl);
+
+//         return json_decode($returnJson, true);
+//     }
+// }
+
+
+// $appId = "a2ebfcf0-61db-401a-a74d-7fcad7cdba55";
+// $jsonSession = [
+// 	'app_id' => $appId,
+// 	'username' => "samat",
+// 	'password' => "YAZyaZwQn*&*ccNQnMxETRJtR3#+2Y*F", // "xOPlduxTt",
+// ];
+// $urlSession = "/signin?app_id={$appId}&username={$jsonSession['username']}&password={$jsonSession['password']}";
+
+// $sessionTng = curlPostTng($urlSession, $jsonSession);
+
+// // echo "Сессия";
+// echo '<pre>', print_r($sessionTng, 1), '</pre>';
+
+// ========================
 
 // EventManager::getInstance()->addEventHandler(
 //     Bitrix\Iblock\Elements\ElementLangReviewTable::class,
@@ -50,6 +154,603 @@ $reviewTable = Data::getTableString('LangReview')
     ->set('ur', 1)
     ->set('score', 1)
     ->set('uo', 1);
+
+
+    // "LangOrderOffer";
+	// private const string LANG_SERVICE_ORDER = "LangServiceOrder";
+
+$cutoff = DateTime::createFromPhp(
+    (new \DateTime())->sub(new \DateInterval("PT12H"))
+);
+
+// Data::getTableString("LangOrderOffer")::query()
+//     ->setSelect([
+//         'ID', 'ofr.VALUE', 'ORDER.order.VALUE'
+//     ])
+//     ->where('sel.VALUE', 'Y')
+//     ->where('TIMESTAMP_X', '<=', $cutoff)
+//     ->registerRuntimeField((new Reference('ORDER', Data::getTableString("LangServiceOrder"), Join::on('this.ofr.VALUE', 'ref.ID')))
+//         ->configureJoinType('inner'))
+//     ->fetchCollection()
+//     ->walk(static function ($offer): void {
+//         echo 'offerId - ', $offer->getId(), '<br>';
+//         echo 'serviceId - ', $offer->getOfr()->getValue(), '<br>';
+//         echo 'orderId - ', $offer->get('ORDER')->getOrder()->getValue(), '<br>';
+//     });
+
+// `~
+
+
+// c-i^a tdl-n_a bc-t_a h:tdl-n_a mt-0_p b:bsg-b_*
+?>
+<?
+// echo floatval("1");
+include_once 'CssNumericValue.php';
+// include_once 'CssNumericValueParser.php';
+include_once 'CssNumericValueParserTests.php';
+include_once 'CssNumeric.php';
+// include_once 'CssValueParser.php';
+include_once 'CssValueParserTest.php';
+include_once 'CssValueParser_1.php';
+// include_once 'csspars.php';
+include_once 'css.php';
+include_once 'css2.php';
+include_once 'CssValue.php';
+include_once 'y.php';
+include_once 'ParserYC.php';
+
+
+$testCss = [
+    // --- базовые значения: числа и единицы измерения ---
+    'd(10px,v(--x' => 'drop-shadow(10px), var(--x)',
+    'd(10px,--x,red' => 'drop-shadow(10px, var(--x), red)',
+    '100' => '100%',
+    '0' => 0,
+    '1' => 1,
+    '12px' => '12px',
+    '2.5' => '2.5',
+    '.5vh' => '.5vh',
+    '-.5px' => '-.5px',
+    '50%' => '50%',
+    '1turn' => '1turn',
+    '250ms' => '250ms',
+    '1rem' => '1rem',
+    '100vmin' => '100vmin',
+    '1in' => '1in',
+    '0.5fr' => '0.5fr',
+    '1q' => '1q',
+    '1px' => '1px',
+    '5' => '5',
+
+    // --- операторы внутри calc ---
+    '1/3'       => '1 / 3',
+    // Неправильно
+    'c(100vw-2' => 'calc(100vw - 2)',
+    // Правильно
+    'c(100vw-2px' => 'calc(100vw - 2px)',
+    // Неправильно
+    'c(2*3+4'   => 'calc(2 * 3 + 4)',
+    // Правильно
+    'c(2px*3px+4px'   => 'calc(2px * 3px + 4px)',
+    'c(100%/3'  => 'calc(100% / 3)',
+    'c(-2px+5px'=> 'calc(-2px + 5px)',
+    'c(1px*2+3' => 'calc(1px * 2 + 3)',
+    'c(-v(--x)' => 'calc(-var(--x))',
+    // ===
+    'c(v(--w)*2'=> 'calc(var(--w) * 2)',
+    '-c(v(--w)*2'=> '-calc(var(--w) * 2)',
+
+    // --- разделители: _ (пробел) и / (слэш) ---
+    'col-start_6/span_4'  => '',
+    'span_8'              => 'span 8',
+    '1_2_3'               => '1 2 3',
+    'rt(4,1fr/rt(3,500px' => 'repeat(4, 1fr) / repeat(3, 500px)',
+
+    // --- math-функции ---
+    'cp(16px,2.67px+1.11vw,24px' => 'clamp(16px, 2.67px + 1.11vw, 24px)',
+    'cp(1rem,c(100vw-2),3rem'    => 'clamp(1rem, calc(100vw - 2), 3rem)',
+    'mn(1px,2px'                 => 'min(1px, 2px)',
+    'mx(1px,2px'                 => 'max(1px, 2px)',
+    'm(18,5'                     => 'mod(18, 5)',
+    'rm(18,5'                    => 'rem(18, 5)',
+    'pw(2,8'                     => 'pow(2, 8)',
+    'h(1,2,3'                    => 'hypot(1, 2, 3)',
+    'a2(1,2'                     => 'atan2(1, 2)',
+    'a(-5px'                     => 'abs(-5px)',
+    'sg(-1'                      => 'sign(-1)',
+    'sq(2'                       => 'sqrt(2)',
+    'ex(2'                       => 'exp(2)',
+    'l(2,10'                     => 'log(2, 10)',
+    'sn(45deg'                   => 'sin(45deg)',
+    'cs(0.5rad'                  => 'cos(0.5rad)',
+    'tn(1turn'                   => 'tan(1turn)',
+    'rn(24px,1px'                => 'round(24px, 1px)',
+    'ft(300px'                   => 'fit-content(300px)',
+    'rt(2,nx(100px,1fr))'        => 'repeat(2, minmax(100px, 1fr))',
+    'rt(auto-fit,nx(200px,1fr'   => '',
+
+    // --- переменные ---
+    'v(--w'                 => 'var(--w)',
+    'v(--w,16px'            => 'var(--w, 16px)',
+    'v(--w,v(--margin,16px' => 'var(--w, var(--margin, 16px))',
+    'v(--a,v(--b,v(--c,0))' => 'var(--a, var(--b, var(--c, 0)))',
+    'e(--spacing'           => 'env(--spacing)',
+    'v(--w,c(1px+1px'       => 'var(--w, calc(1px + 1px))',
+
+    // --- filter-функции (цепочки через запятую) ---
+    'b(5px'                => 'blur(5px)',
+    'bs(1.5'               => 'brightness(1.5)',
+    'ct(200%'              => 'contrast(200%)',
+    'g(50%'                => 'grayscale(50%)',
+    'i(0.5'                => 'invert(0.5)',
+    'o(0.5'                => 'opacity(0.5)',
+    'sa(0.3'               => 'sepia(0.3)',
+    'se(2'                 => 'saturate(2)',
+    'hr(45deg'             => 'hue-rotate(45deg)',
+    'd(10px,5px,red'       => 'drop-shadow(10px, 5px, red)',
+    'd(10px,5px,red)'      => 'drop-shadow(10px, 5px, red)',
+    'd(10px,5px,fff)'      => 'drop-shadow(10px, 5px, fff)',
+    'd(10px,5px,-2px'      => 'drop-shadow(10px, 5px, -2px)',
+    'b(5px_bs(1.5_ct(200%' => 'blur(5px) brightness(1.5) contrast(200%)',
+    'b(5px,bs(1.5,ct(200%)'=> 'blur(5px) brightness(1.5) contrast(200%)',
+    'b(5px_bs(1.5_ct(200%)'=> 'blur(5px) brightness(1.5) contrast(200%)',
+    'b(5px)_bs(1.5'         => 'blur(5px) brightness(1.5)',
+
+    // --- transform-функции (цепочки через _ -> пробел) ---
+    't(10px,20px'        => 'translate(10px, 20px)',
+    'tx(10px'            => 'translateX(10px)',
+    'ty(20px'            => 'translateY(20px)',
+    'tz(50px'            => 'translateZ(50px)',
+    'td(10px,20px,30px'  => 'translate3d(10px, 20px, 30px)',
+    'r(45deg'            => 'rotate(45deg)',
+    'rx(30deg'           => 'rotateX(30deg)',
+    'ry(45deg'           => 'rotateY(45deg)',
+    'rz(90deg'           => 'rotateZ(90deg)',
+    'rd(1,0,0,45deg'     => 'rotate3d(1, 0, 0, 45deg)',
+    's(1.2,0.8'          => 'scale(1.2, 0.8)',
+    'sx(1.2'             => 'scaleX(1.2)',
+    'sy(0.8'             => 'scaleY(0.8)',
+    'sz(2'               => 'scaleZ(2)',
+    'sd(1,1,10'          => 'scale3d(1, 1, 10)',
+    'sk(5deg,10deg'      => 'skew(5deg, 10deg)',
+    'skx(15deg'          => 'skewX(15deg)',
+    'sky(10deg'          => 'skewY(10deg)',
+    'p(500px'            => 'perspective(500px)',
+    'mr(1,2,3,4,5,6'     => 'matrix(1, 2, 3, 4, 5, 6)',
+    'm3(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16' => 'matrix3d(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16)',
+    'rx(30deg_ry(45deg'  => 'rotateX(30deg) rotateY(45deg)',
+    'tx(10px)ty(20px'    => 'translateX(10px) translateY(20px)',
+    't(10px,20px_r(45deg'=> 'translate(10px, 20px) rotate(45deg)',
+
+    // --- невалидные: parse() обязан вернуть null ---
+    '2x'        => '',
+    '12abc'     => '',
+    '1px 2px'   => '',
+    '1px2px'    => '',
+    '2.5.3'     => '',
+    '%5px'      => '',
+    'v(--1x,5px'=> '',
+    'rt(4,1fr))'=> '',
+    'rt(4,'     => '',
+    'rt(,4)'    => '',
+    'rt(12,1fr,'=> '',
+    'c(2,)'     => '',
+    'bs('       => '',
+    'foo(2px'   => '',
+    'q(1px'     => '',
+    ')1px'      => '',
+
+    // --- grid: repeat() и minmax() ---
+    'rt(3,1fr'                    => 'repeat(3, 1fr)',
+    'rt(3,1fr)'                   => 'repeat(3, 1fr)',
+    'rt(auto-fill,nx(250px,1fr'   => 'repeat(auto-fill, minmax(250px, 1fr))',
+    'rt(auto-fit,nx(250px,1fr))'  => 'repeat(auto-fit, minmax(250px, 1fr))',
+    'rt(auto-fit,nx(min-content,1fr' => 'repeat(auto-fit, minmax(min-content, 1fr))',
+    'rt(2,nx(0,1fr'               => 'repeat(2, minmax(0, 1fr))',
+    'rt(4,1fr_2fr'                => 'repeat(4, 1fr) 2fr',
+    'rt(2,ft(50%'                 => 'repeat(2, fit-content(50%))',
+    'rt(auto-fit,cp(240px,50vw,1fr' => 'repeat(auto-fit, clamp(240px, 50vw, 1fr))',
+    'rt(v(--n,3),1fr'             => 'repeat(var(--n, 3), 1fr)',
+
+    // --- grid: трек-листы через _ (пробел) ---
+    '1fr_nx(200px,1fr_auto'       => '1fr minmax(200px, 1fr) auto',
+    'nx(100px,1fr_nx(100px,1fr'   => 'minmax(100px, 1fr) minmax(100px, 1fr)',
+    'ft(200px_1fr'                => 'fit-content(200px) 1fr',
+    'mn(100%,300px)_1fr'          => 'min(100%, 300px) 1fr',
+    'auto_auto_auto'              => 'auto auto auto',
+    'max-content_auto_min-content'=> 'max-content auto min-content',
+    'min-content'                 => 'min-content',
+    'auto'                        => 'auto',
+
+    // --- grid: math-функции внутри треков ---
+    'nx(c(50%-10px),1fr'          => 'minmax(calc(50% - 10px), 1fr)',
+    'v(--col,nx(120px,1fr'        => 'var(--col, minmax(120px, 1fr))',
+    'c(100vw-32px)_1fr'           => 'calc(100vw - 32px) 1fr',
+    'c(2*10px)_1fr'               => 'calc(2 * 10px) 1fr',
+    'c(1rem+2px)_1fr'             => 'calc(1rem + 2px) 1fr',
+    '1fr/2fr/3fr'                 => '1fr / 2fr / 3fr',
+
+    // --- grid: grid-column / grid-row / grid-area ---
+    'span_2'                      => 'span 2',
+    '-1/2'                        => '-1 / 2',
+    '1/-1'                        => '1 / -1',
+    '2/span_3'                    => '2 / span 3',
+    'col-start_2/span_2'          => 'col-start 2 / span 2',
+    'col-end_-2'                  => 'col-end -2',
+    'main-start/main-end'         => 'main-start / main-end',
+    'footer/header'               => 'footer / header',
+    '1/2/3/4'                     => '1 / 2 / 3 / 4',
+    'auto/span_2/auto/span_3'     => 'auto / span 2 / auto / span 3',
+
+    // --- grid: gap, auto-flow ---
+    '24px_12px'                   => '24px 12px',
+    'row_dense'                   => 'row dense',
+    'r_d' => 'row dense',
+    'space-between'               => 'space-between',
+
+    // --- grid: невалидные ---
+    'rt(,1fr'                     => '',
+    'nx(1fr,)'                    => '',
+    '1fr_'                        => '',
+    '_1fr'                        => '',
+    'rt(3,'                       => '',
+    'span_'                       => '',
+    'rt(3,1fr_'                   => '',
+    'nx(100px,'                   => '',
+
+    // --- grid-auto-columns / grid-auto-rows ---
+    'nx(min-content,max-content'  => 'minmax(min-content, max-content)',
+    'c(50px+1rem'                 => 'calc(50px + 1rem)',
+    '150px'                       => '150px',
+
+    // --- gap / row-gap / column-gap ---
+    '1rem_2rem'                   => '1rem 2rem',
+    '2%'                          => '2%',
+    'v(--gap,10px'                => 'var(--gap, 10px)',
+    'c(8px+2px'                   => 'calc(8px + 2px)',
+
+    // --- grid-template-rows (дополнительно) ---
+    'rt(3,20px'                   => 'repeat(3, 20px)',
+    '100px_rt(auto,1fr'           => '100px repeat(auto, 1fr)',
+    'rt(2,1fr)_rt(2,1fr'          => 'repeat(2, 1fr) repeat(2, 1fr)',
+
+    // --- grid-template (шорткат) ---
+    'rt(2,1fr)/rt(3,1fr'          => 'repeat(2, 1fr) / repeat(3, 1fr)',
+    'auto_1fr/100px_auto'         => 'auto 1fr / 100px auto',
+
+    // --- grid-template-areas (без кавычек) ---
+    'header_header'               => 'header header',
+    'nav_main_aside'              => 'nav main aside',
+    'logo_nav_nav_nav'            => 'logo nav nav nav',
+    'footer_footer_footer'        => 'footer footer footer',
+
+    // --- grid-column / grid-row (дополнительно) ---
+    '-1/span_2'                   => '-1 / span 2',
+    'v(--a)/v(--b'                => 'var(--a) / var(--b)',
+    'c(2+1)/span_2'               => 'calc(2 + 1) / span 2',
+    'span_v(--n'                  => 'span var(--n)',
+    'auto/2'                      => 'auto / 2',
+
+    // --- grid-area ---
+    'header/main/aside/footer'    => 'header / main / aside / footer',
+    'hd/span_2/main/span_3'       => 'hd / span 2 / main / span 3',
+    'v(--r)/auto'                 => 'var(--r) / auto',
+
+    // --- grid-auto-flow ---
+    'row'                         => 'row',
+    'column'                      => 'column',
+    'dense'                       => 'dense',
+    'column_dense'                => 'column dense',
+
+    // --- align-items / justify-items / align-content / justify-content / place-* ---
+    'center' => '',
+    'start' => '',
+    'end' => '',
+    'stretch' => '',
+    'baseline' => '',
+    'center_start' => '',
+    'first_baseline' => '',
+    'last_baseline' => '',
+    'safe_center' => '',
+    'space-around' => '',
+    'space-evenly' => '',
+    'center_safe_end' => '',
+    'stretch_start' => '',
+    'center_stretch' => '',
+    'center_end' => '',
+    'start_space-between' => '',
+
+    // --- order ---
+    '2'                           => '2',
+    '-1'                          => '-1',
+    'v(--z'                       => 'var(--z)',
+
+    // --- значения по умолчанию: префикс -> полное значение ---
+    'rt(aft,nx(mnc,mxc' => 'repeat(auto-fit, minmax(min-content, max-content))',
+    'rt(afl,1fr' => 'repeat(auto-fill, 1fr)',
+    'rt(a,1fr' => 'repeat(auto, 1fr)',
+    'nx(a,1fr' => 'minmax(auto, 1fr)',
+    'nx(mnc,1fr' => 'minmax(min-content, 1fr)',
+    'nx(mxc,1fr' => 'minmax(max-content, 1fr)',
+    'nx(ftc,1fr' => 'minmax(fit-content, 1fr)',
+    'nx(a,mnc' => 'minmax(auto, min-content)',
+    'p(n' => 'perspective(none)',
+    'v(--x,nx(a,1fr' => 'var(--x, minmax(auto, 1fr))',
+    'nx(aft,1fr' => 'minmax(auto-fit, 1fr)',
+    // 'nx(aft,1fr' => 'minmax(aft, 1fr)',
+    'aft' => '',
+    'n' => '',
+    'g5' => '',
+    'g-1' => '',
+
+    // --- невалидные grid-кейсы ---
+    'rt(3,1fr,,'                  => '-',
+    'nx(100px,1fr))'              => '-',
+    '_auto'                       => '-',
+    '/2'                          => '-',
+    'dense_'                      => '-',
+    'nx(min-content,'             => '-',
+    'header_'                     => '-',
+    'center_'                     => '-',
+    'v(--r)/'                     => '-',
+    'rt(2,_1fr'                   => '-',
+    'span_2_'                     => '-',
+    '_1'                          => '-',
+    'c(2+_1'                      => '-',
+    '1fr_2fr_'                    => '-',
+    // 
+    'all_3s' => 'all 3s',
+];
+
+
+echo '<div class="d-f mr--8 ml--8 f-12">';
+    // echo '<div class="xl:w-a pix-16">';
+    //     $start = microtime( true );
+    //     echo '<h2>Grok</h2>';
+    //     foreach($testCss as $mod => $natur) {
+    //         // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+    //         // $v = CssNumericValue::parse($mod);
+    //         // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
+
+    //         $css = new CssValueParser();
+    //         $v = $css->parse($mod);
+
+    //         $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+    //         $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
+
+    //         // var_dump($v);
+
+    //         echo "<pre {$border}>";
+    //         // echo "\nТест #{$f['num']}\n";
+    //         echo "  Вход:       {$mod}\n";
+    //         echo "  Ожидалось:  {$natur}\n";
+    //         echo "  Получено:   {$v}\n";
+    //         echo "  Правильно:  {$valid}\n";
+    //         echo '</pre>';
+    //     }
+    //     $diff = sprintf( '%.6f sec.', microtime( true ) - $start );
+    //     echo "<p>{$diff}</p>";
+    // echo '</div>';
+
+    echo '<div class="xl:w-a pix-16">';
+        $start = microtime( true );
+        echo '<h2>Grok 2</h2>';
+        foreach($testCss as $mod => $natur) {
+            // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+            // $v = CssNumericValue::parse($mod);
+            // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
+
+            $param = null;
+            if($mod == 'r_d') {
+                $param = [
+                    "value" => [
+                        ["default" => "inherit", "prefix" => "i"],
+                        ["default" => "row", "prefix" => "r"],
+                        ["default" => "column", "prefix" => "c"],
+                        ["default" => "dense", "prefix" => "d"]
+                    ]
+                ];
+            }
+            $cs = new CssValue();
+            $v = $cs->parse($mod, $param);
+            $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+            $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
+
+            echo "<pre {$border}>";
+            // echo "\nТест #{$f['num']}\n";
+            echo "  Вход:       {$mod}\n";
+            echo "  Ожидалось:  {$natur}\n";
+            echo "  Получено:   {$v}\n";
+            echo "  Правильно:  {$valid}\n";
+            echo '</pre>';
+        }
+        $diff = sprintf( '%.6f sec.', microtime( true ) - $start );
+        echo "<p>Grok - {$diff}</p>";
+    echo '</div>';
+
+    echo '<div class="xl:w-a pix-16">';
+        $start = microtime( true );
+        echo '<h2>Яндекс</h2>';
+        foreach($testCss as $mod => $natur) {
+            // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+            // $v = CssNumericValue::parse($mod);
+            // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
+
+            $param = null;
+            if($mod == '100') {
+                $param = [
+                    "unit" => "%"
+                ];
+            }
+
+            if($mod == 'r_d') {
+                $param = [
+                    "value" => [
+                        ["default" => "inherit", "prefix" => "i"],
+                        ["default" => "row", "prefix" => "r"],
+                        ["default" => "column", "prefix" => "c"],
+                        ["default" => "dense", "prefix" => "d"]
+                    ]
+                ];
+            }
+
+            $css = new ParserY();
+            $v = $css->parse($mod, $param);
+            $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+            $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
+
+            echo "<pre {$border}>";
+            // echo "\nТест #{$f['num']}\n";
+            echo "  Вход:       {$mod}\n";
+            echo "  Ожидалось:  {$natur}\n";
+            echo "  Получено:   {$v}\n";
+            echo "  Правильно:  {$valid}\n";
+            echo '</pre>';
+        }
+        $yan = sprintf( '%.6f sec.', microtime( true ) - $start );
+        echo "<p>Яндекс - {$yan}</p>";
+    echo '</div>';
+
+    echo '<div class="xl:w-a pix-16">';
+        $start = microtime( true );
+        echo '<h2>Общий</h2>';
+        foreach($testCss as $mod => $natur) {
+            // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+            // $v = CssNumericValue::parse($mod);
+            // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
+
+            $param = null;
+            if($mod == '100') {
+                $param = [
+                    "unit" => "%"
+                ];
+            }
+
+            if($mod == 'r_d') {
+                $param = [
+                    "value" => [
+                        ["default" => "inherit", "prefix" => "i"],
+                        ["default" => "row", "prefix" => "r"],
+                        ["default" => "column", "prefix" => "c"],
+                        ["default" => "dense", "prefix" => "d"]
+                    ]
+                ];
+            } elseif($mod == 'all_3s') {
+                $param = [
+                    "type" => "mixed",
+                    "value" => [
+                        ["default" => "inherit", "prefix" => "i"],
+                        ["default" => "auto", "prefix" => "a"]
+                    ]
+                ];
+            }
+
+            $css = new CssYC();
+            $v = $css->parse($mod, $param);
+            $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+            $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
+
+            echo "<pre {$border}>";
+            // echo "\nТест #{$f['num']}\n";
+            echo "  Вход:       {$mod}\n";
+            echo "  Ожидалось:  {$natur}\n";
+            echo "  Получено:   {$v}\n";
+            echo "  Правильно:  {$valid}\n";
+            echo '</pre>';
+        }
+        $old = sprintf( '%.6f sec.', microtime( true ) - $start );
+        $yc = $old / $yan;
+        echo "<p>Общий Яндекс - Claude - {$old} - {$yc}</p>";
+    echo '</div>';
+
+    /*echo '<div class="xl:w-a pix-16">';
+        $start = microtime( true );
+        echo '<h2>Claude</h2>';
+        foreach($testCss as $mod => $natur) {
+            // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+            // $v = CssNumericValue::parse($mod);
+            // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
+            $param = null;
+            if($mod == 'r_d') {
+                $param = [
+                    "value" => [
+                        ["default" => "inherit", "prefix" => "i"],
+                        ["default" => "row", "prefix" => "r"],
+                        ["default" => "column", "prefix" => "c"],
+                        ["default" => "dense", "prefix" => "d"]
+                    ]
+                ];
+            }
+            $cs = new Css2();
+            $v = $cs->parse($mod, $param);
+            $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+            $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
+
+            echo "<pre {$border}>";
+            // echo "\nТест #{$f['num']}\n";
+            echo "  Вход:       {$mod}\n";
+            echo "  Ожидалось:  {$natur}\n";
+            echo "  Получено:   {$v}\n";
+            echo "  Правильно:  {$valid}\n";
+            echo '</pre>';
+        }
+        $diff = sprintf( '%.6f sec.', microtime( true ) - $start );
+        echo "<p>Claude - {$diff}</p>";
+    echo '</div>';*/
+
+    // echo '<div class="xl:w-a pix-16">';
+    //     echo '<h2>Яндекс 2</h2>';
+    //     foreach($testCss as $mod => $natur) {
+    //         // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+    //         // $v = CssNumericValue::parse($mod);
+    //         // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
+
+    //         $css = new CssParser();
+    //         $v = $css->parse($mod, null);
+    //         $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+    //         $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
+
+    //         echo "<pre {$border}>";
+    //         // echo "\nТест #{$f['num']}\n";
+    //         echo "  Вход:       {$mod}\n";
+    //         echo "  Ожидалось:  {$natur}\n";
+    //         echo "  Получено:   {$v}\n";
+    //         echo "  Правильно:  {$valid}\n";
+    //         echo '</pre>';
+    //     }
+    // echo '</div>';
+
+    /*echo '<div class="xl:w-a pix-16">';
+        echo '<h2>Giga</h2>';
+        foreach($testCss as $mod => $natur) {
+            // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+            // $v = CssNumericValue::parse($mod);
+            // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
+
+            $parser = new CssValueParser();
+            $v = $parser->parse($mod);
+            // $v = $css->parse($mod);
+            $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+            $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
+
+            echo "<pre {$border}>";
+            // echo "\nТест #{$f['num']}\n";
+            echo "  Вход:       {$mod}\n";
+            echo "  Ожидалось:  {$natur}\n";
+            echo "  Получено:   {$v}\n";
+            echo "  Правильно:  {$valid}\n";
+            echo '</pre>';
+        }
+    echo '</div>';*/
+
+echo '</div>';
+
+
+
+// echo '<pre>', print_r($v, 1), '</pre>';
+
+// var_dump(CssNumericValue::isValid('v(--w)'));
+
 
 
 // $payAccount = Data::getTableString("LangBalansOutAccount")::query()

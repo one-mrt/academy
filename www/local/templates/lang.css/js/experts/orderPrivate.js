@@ -8,6 +8,7 @@ LG.AddOrder = class extends LG.Dialog
     description
     isPlag
     plag
+    select
 
     constructor() {
         super()
@@ -16,6 +17,7 @@ LG.AddOrder = class extends LG.Dialog
         this.public = document.querySelector('.lang-order--add')
         this.btn?.addEventListener('click', this.initOrder.bind(this))
         this.public?.addEventListener('click', this.initOrderAdd.bind(this))
+        this.select = LG.selectList
     }
 
     updateData() {
@@ -69,11 +71,18 @@ LG.AddOrder = class extends LG.Dialog
         this.initLoaderFile()
         this.initTextEditor()
         this.initPlag()
+        this.initSelect();
         this.sendData()
     }
 
+    initSelect() {
+        this.content.querySelectorAll('.order-select--list')?.forEach(sel => {
+            new this.select(sel)
+        })
+    }
+
     initTextEditor() {
-        this.description = document.querySelector('.description--input')
+        this.description = this.content.querySelector('.description--input')
 
         if(this.description) {
             BX.Runtime.loadExtension('ui.text-editor').then((exports) => {

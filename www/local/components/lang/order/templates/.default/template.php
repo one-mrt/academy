@@ -6,6 +6,7 @@ use Lang\Academy\Util as Academy;
 use Lang\Main\Iblock\Util as Data;
 
 $id = rand();
+$templatePath = $_SERVER['DOCUMENT_ROOT'] . SITE_TEMPLATE_PATH;
 
 Extension::load(['ui.text-editor']);
 ?>
@@ -36,24 +37,62 @@ Extension::load(['ui.text-editor']);
                 <div class="w-100 xl:w-6/12 pr-16 pl-16 fg-0 fs-0">
                     <div class="w-100 pn-r d-f fd-c rg-12">
                         <label for="typeWork<?=$id?>" class="mb-0 c-8c94a8 f-12">Выберите тип работы <span class="c-c90536">*</span></label>
-                        <select id="typeWork<?=$id?>" name="type" class="w-100 pt-16 pr-48 pb-16 pl-24 r-8 bw-1 bs-s bcr-C5C5C5 h:bcr-py c-dt tn-all-3 ap-n" placeholder="Тип работы" required>
+                        <?/*<select id="typeWork<?=$id?>" name="type" class="w-100 pt-16 pr-48 pb-16 pl-24 r-8 bw-1 bs-s bcr-C5C5C5 h:bcr-py c-dt tn-all-3 ap-n" placeholder="Тип работы" required>
                             <option value="">Выбрать</option>
                             <?foreach($arResult['typeWork'] as $idType => $type):?>
                                 <option value="<?=$idType?>" <?=($arResult['type'] == $idType) ? 'selected' : ''?>><?=$type?></option>
                             <?endforeach?>
-                        </select>
+                        </select>*/?>
+                        <div class="order-public--select w-100 pn-r">
+
+                        <div class="lang-select--close w-100 h-100 pn-f t-0 rt-0 b-0 l-0 d-n z-2"></div>
+                            <div class="lang-select--items w-100 mxh-200px ofw-h r-8 d-n d-f fd-c pn-a t-0 l-0 pt-52 bc-w bw-1 bs-s bcr-C5C5C5 z-2">
+                                <div class="w-100 h-100 d-f fd-c ofy-a f-14">
+                                    <?foreach($arResult['typeWork'] as $idType => $type):?>
+                                        <label for="type<?=$idType?><?=$id?>" class="lang-select--item m-0 pby-8 pix-24 cr-p h:bc-py h:c-w tn-all-3">
+                                            <input class="d-n" type="radio" name="type" value="<?=$idType?>" id="type<?=$idType?><?=$id?>" required
+                                            <?=($arResult['type'] == $idType) ? 'checked' : ''?>>
+                                            <div class="lang-select--name"><?=$type?></div>
+                                        </label>
+                                    <?endforeach?>
+                                </div>
+                            </div>
+
+                            <input id="typeWork<?=$id?>" class="lang-select--text w-100 pt-16 pr-24 pb-16 pl-24 r-8 bw-1 bs-s bcr-C5C5C5 h:bcr-py c-dt tn-all-3 pn-r z-2"
+                                type="text" name="type" maxlength="255" value="<?=!empty($arResult['type']) ? $arResult['typeWork'][$arResult['type']] : ''?>"
+                                placeholder="Тип работы" required>
+
+                        </div>
                     </div>
                 </div>
 
                 <div class="w-100 xl:w-6/12 pr-16 pl-16 fg-0 fs-0">
                     <div class="w-100 pn-r d-f fd-c rg-12">
                         <label for="orderSpec<?=$id?>" class="mb-0 c-8c94a8 f-12">Выберите наименование предмета <span class="c-c90536">*</span></label>
-                        <select id="orderSpec<?=$id?>" name="spec" class="w-100 pt-16 pr-48 pb-16 pl-24 r-8 bw-1 bs-s bcr-C5C5C5 h:bcr-py c-dt tn-all-3 ap-n" placeholder="Наименование предмета" required>
+                        <?/*<select id="orderSpec<?=$id?>" name="spec" class="w-100 pt-16 pr-48 pb-16 pl-24 r-8 bw-1 bs-s bcr-C5C5C5 h:bcr-py c-dt tn-all-3 ap-n" placeholder="Наименование предмета" required>
                             <option value="">Выбрать</option>
                             <?foreach($arResult['specList'] as $idSpec => $spec):?>
                                 <option value="<?=$idSpec?>" <?=($arResult['spec'] == $idSpec) ? 'selected' : ''?>><?=$spec?></option>
                             <?endforeach;?>
-                        </select>
+                        </select>*/?>
+                        <div class="order-public--select w-100 pn-r">
+                            <div class="lang-select--close w-100 h-100 pn-f t-0 rt-0 b-0 l-0 d-n z-1"></div>
+                            <div class="lang-select--items w-100 mxh-200px ofw-h r-8 d-n d-f fd-c pn-a t-0 l-0 pt-52 bc-w bw-1 bs-s bcr-C5C5C5 z-1">
+                                <div class="w-100 h-100 d-f fd-c ofy-a f-14">
+                                    <?foreach($arResult['specList'] as $idType => $type):?>
+                                        <label for="spec<?=$idType?><?=$id?>" class="lang-select--item m-0 pby-8 pix-24 cr-p h:bc-py h:c-w tn-all-3">
+                                            <input class="d-n" type="radio" name="type" value="<?=$idType?>" id="spec<?=$idType?><?=$id?>" required
+                                            <?=($arResult['spec'] == $idType) ? 'checked' : ''?>>
+                                            <div class="lang-select--name"><?=$type?></div>
+                                        </label>
+                                    <?endforeach?>
+                                </div>
+                            </div>
+
+                            <input id="orderSpec<?=$id?>" class="lang-select--text w-100 pt-16 pr-24 pb-16 pl-24 r-8 bw-1 bs-s bcr-C5C5C5 h:bcr-py c-dt tn-all-3 pn-r z-1"
+                                type="text" name="spec" maxlength="255" value="<?=!empty($arResult['spec']) ? $arResult['specList'][$arResult['spec']] : ''?>"
+                                placeholder="Наименование предмета" required>
+                        </div>
                     </div>
                 </div>
 
@@ -66,7 +105,7 @@ Extension::load(['ui.text-editor']);
                 </div>
 
                 <div class="w-100 pr-16 pl-16 fg-0 fs-0 d-f fd-c rg-12">
-                    <label for="orderDescription<?=$id?>" class="mb-0 c-8c94a8 f-12">Опишите что нужно сделать</label>
+                    <label for="orderDescription<?=$id?>" class="mb-0 c-8c94a8 f-12">Опишите что нужно сделать <span class="c-c90536">*</span></label>
                     <div class="lang-order--description w-100">
                         <input id="orderDescription<?=$id?>" name="description" class="description--input w-100 pt-16 pr-24 pb-16 pl-24 r-8 bw-1 bs-s bcr-C5C5C5 h:bcr-py c-dt tn-all-3 d-n" value="<?=$arResult['description']?>">
                     </div>
@@ -166,154 +205,8 @@ Extension::load(['ui.text-editor']);
     </form>
 </div>
 
+<script><?=file_get_contents("{$templatePath}/js/main/selectList.js")?></script>
+<script><?=file_get_contents("{$templatePath}/js/order/orderPage.js")?></script>
 <script>
-    LG.OrderPage = class
-    {
-        container
-        file
-        fileView
-        description
-        descriptionInput
-        isPlag
-        plag
-
-        constructor() {
-            this.container = document.querySelector('.lang--order-public')
-            this.initLoaderFile()
-            this.initTextEditor()
-            this.initPlag()
-        }
-
-        initLoaderFile() {
-            this.file = this.container.querySelector('.private--file')
-            this.fileView = this.container.querySelector('.private--view-file')
-
-            this.file.addEventListener('change', this.loaderFile.bind(this))
-        }
-
-        initTextEditor() {
-            this.description = this.container.querySelector('.lang-order--description')
-            this.descriptionInput = this.container.querySelector('.lang-order--description')
-
-            BX.Runtime.loadExtension('ui.text-editor').then((exports) => {
-                var edit = exports.TextEditor;
-
-                var editor = new exports.TextEditor({
-                    content: "",
-                    newLineMode: 'paragraph',
-                    events:  {
-                        onUpdate: (editor) => {
-                            
-                        },
-                        onChange: (event) => {
-                            this.descriptionInput.value = event.target.getText()
-                        }
-                    },
-                    toolbar: [
-                        "bold",
-                        "italic",
-                        "underline",
-                        "code",
-                        "link",
-                        "numbered-list",
-                        "bulleted-list",
-                        "quote",
-                        "table",
-                    ],
-                    floatingToolbar: [
-                        "bold",
-                        "italic",
-                        "underline",
-                        "code",
-                        "link",
-                        "numbered-list",
-                        "bulleted-list",
-                        "quote",
-                        "table",
-                    ],
-                    hideToolbar: true,
-                    minHeight: 200,
-                    placeholder: 'напишите максимально подробное описание работы и требования',
-                    plugins: edit.getBuiltinPlugins()
-                })
-                
-                editor.renderTo(this.description)
-            })
-        }
-
-        initPlag() {
-            this.isPlag = this.container.querySelector('.lang--is-plag')
-            this.plag = this.container.querySelector('.lang--plag')
-
-            this.isPlag.addEventListener('change', this.plagActive.bind(this))
-        }
-
-        plagActive() {
-            if(this.isPlag.checked) {
-                this.plag.classList.remove('d-n')
-            } else {
-                this.plag.classList.add('d-n')
-            }
-        }
-
-        getNewFile() {
-            let file = document.createElement('div')
-
-            file.icon = document.createElement('div')
-            file.name = document.createElement('div'),
-            file.close = document.createElement('div')
-
-            file.className = "w-100 pt-16 pr-24 pb-16 pl-24 d-f ai-c jc-b cg-16 r-8 bw-1 bs-s bcr-008000 c-w bc-008000"
-
-            file.icon.className = "d-f c-w"
-            file.icon.innerHTML = `<svg width="13" height="12" viewBox="0 0 17 16" fill="currentColor"><path d="M15.358 0.0233339C14.9958 0.0906644 14.6751 0.299546 14.4665 0.604027L6.46105 12.2988L2.45695 7.45892L2.25716 7.26132C2.00782 7.0601 1.69678 6.95152 1.37676 6.95399C1.05673 6.95646 0.747401 7.06982 0.50117 7.27486C0.254939 7.4799 0.0869527 7.76402 0.0256737 8.07907C-0.0356053 8.39412 0.0135904 8.72074 0.164927 9.00357L0.323094 9.23457L5.49818 15.4967C5.63512 15.6623 5.80849 15.7938 6.00467 15.8809C6.20085 15.968 6.4145 16.0083 6.62882 15.9986C6.84314 15.9889 7.05229 15.9294 7.23985 15.825C7.4274 15.7205 7.58824 15.5738 7.70973 15.3965L16.7557 2.18207C16.9644 1.87759 17.0439 1.50245 16.9767 1.13918C16.9096 0.775909 16.7013 0.454263 16.3978 0.245001C16.0942 0.0357393 15.7202 -0.0439965 15.358 0.0233339Z"/></svg>`
-
-            file.name.className = "fg-1 of-h to-e f-14 ftw-5 ws-nw"
-
-            file.append(file.icon)
-            file.append(file.name)
-            file.append(file.close)
-
-            return file
-        }
-
-        removeFile(file) {
-            if(this.file.files.length > 0) {
-                for (let k in this.file.files) {
-                    if(this.file.files[k].name == file.id) {
-                        delete this.file.files[k]
-                    }
-                }
-            }
-
-            if(this.file.files.length > 0) {
-                this.fileView.classList.remove('d-n')
-            } else {
-                this.fileView.classList.add('d-n')
-            }
-
-            file.remove()
-        }
-
-        loaderFile() {
-            this.fileView.innerHTML = "";
-
-            if(this.file.files.length > 0) {
-                for (let fileData of this.file.files) {
-                    let file = this.getNewFile()
-
-                    file.setAttribute('title', fileData.name)
-                    file.name.innerText = fileData.name
-
-                    this.fileView.append(file)
-                }
-
-                this.fileView.classList.remove('d-n')
-            } else {
-                this.fileView.classList.add('d-n')
-            }
-        }
-    }
-
     new LG.OrderPage()
 </script>

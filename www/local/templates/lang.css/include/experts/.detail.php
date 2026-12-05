@@ -82,7 +82,7 @@ $user = UserTable::getList([
 
     if(!empty($aboutTitle)):?>
         <div class="w-100 d-f fd-c rg-24 xl:rg-32 bc-w r-12 p-24" <?=Data::iblockElementEditAddId($aboutTitle)?>>
-            <h2 class="mb-0 f-20 <?=comp::get("fontUd")?>"><?=$aboutTitle->getName()?></h2>
+            <h2 class="<?=comp::get("titleExpertBlock")?>"><?=$aboutTitle->getName()?></h2>
 
             <?if(!empty($user->getPersonalNotes())):?>
                 <div class="lc:mb-0|* h:c-py|a tdt-1|a tuo-4|a tdc-py|a tdl-u|a h:tdl-u|a f-14"><?=$parser->convertText($user->getPersonalNotes())?></div>
@@ -99,7 +99,7 @@ $user = UserTable::getList([
 
     if(!empty($specTitle)):?>
         <div class="w-100 d-f fd-c rg-24 xl:rg-32 bc-w r-12 p-24" <?=Data::iblockElementEditAddId($specTitle)?>>
-            <h2 class="mb-0 f-20 <?=comp::get("fontUd")?>"><?=$specTitle->getName()?></h2>                    
+            <h2 class="<?=comp::get("titleExpertBlock")?>"><?=$specTitle->getName()?></h2>                    
             <div class="w-100 d-f fd-c rg-24">
                 <?if(!empty($user->getUfSpec())):?>
                     <div class="w-100">
@@ -143,7 +143,7 @@ $user = UserTable::getList([
         <div class="w-100 d-f jc-b ai-c">
             <div class="fg-1">
                 <?if(!empty($reviewTitle)):?>
-                    <h2 class="mb-0 f-20 <?=comp::get("fontUd")?>" <?=Data::iblockElementEditAddId($reviewTitle)?>><?=$reviewTitle->getName()?></h2>
+                    <h2 class="<?=comp::get("titleExpertBlock")?>" <?=Data::iblockElementEditAddId($reviewTitle)?>><?=$reviewTitle->getName()?></h2>
                 <?endif;?>
             </div>
             <?/*if(!empty($currentUser->getId())):?>

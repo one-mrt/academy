@@ -209,6 +209,7 @@ $user = CurrentUser::get();
             <script>new LG.Auth()</script>
         <?else:?>
             <style class="brr-12 blr-12 f-32 pix-0 pix-4 mr-8"></style>
+            <script class=""><?=file_get_contents("{$templatePath}/js/main/selectList.js")?></script>
             <script class=""><?=file_get_contents("{$templatePath}/js/experts/orderPrivate.js")?></script>
             <script>new LG.AddOrder()</script>
         <?endif?>

@@ -96,7 +96,7 @@ class LangAddReview extends CBitrixComponent
             $this->arResult['add'] = 'y';
 
             $this->arResult['score'] = intval($this->request->getPost('score'));
-            $this->arResult['description'] = HtmlFilter::endcode($this->request->getPost('description'));
+            $this->arResult['description'] = HtmlFilter::encode($this->request->getPost('description'));
 
             if($this->arResult['score'] <= 0 && $this->arResult['score'] > 5) {
                 $this->arResult['error']['noedit'] = "Вы не можете оставить отзыв";

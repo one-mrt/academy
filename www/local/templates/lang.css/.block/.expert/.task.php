@@ -35,7 +35,7 @@ if(!empty($arParams['sectionId'])):
                                     <div class="w-100 lg:w-3/12 <?=comp::get("setcol")?>">
                                         <div class="w-100 h-100 d-f fd-c rg-8 jc-s ai-s bc-w p-32 r-12" <?=Data::iblockElementEditAddId($sea)?>>
 
-                                            <div class="xl:f-20 ftw-6 tt-l"><?=$sea->getName()?></div>
+                                            <div class="xl:f-20 ftw-6"><?=$sea->getName()?></div>
 
                                             <?if(!empty($sea->getPreviewText())):?>
                                                 <div class="f-14 fg-1"><?=$sea->getPreviewText()?></div>

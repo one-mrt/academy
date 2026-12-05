@@ -42,10 +42,10 @@ if(!empty($arParams['elementsId'])):
 
                                 <div class="w-100 d-f fd-c rg-24 p-32">
                                     <?if(!empty($blog->getActiveFrom())):?>
-                                        <time class="f-14"><?=FormatDate('j F Y', $blog->getActiveFrom());?></time>
+                                        <time class="f-14 c-8c94a8"><?=FormatDate('j F Y', $blog->getActiveFrom());?></time>
                                     <?endif;?>
 
-                                    <div class="lg:f-14 xl:f-20 ff-ud tt-l ftw-5 lh-1"><?=$blog->getName()?></div>
+                                    <div class="<?=comp::get("titleNewsPreview")?>"><?=$blog->getName()?></div>
 
                                     <?if(!empty($blog->getPreviewText())):?>
                                         <div class="f-14 lg:f-12 xl:f-14"><?=$blog->getPreviewText()?></div>

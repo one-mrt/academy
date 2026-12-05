@@ -115,7 +115,7 @@ if(!empty($pageBlog->getBan()) && !empty($pageBlog->getBan()->getValue())):
                     $autor = $pageBlog->getAutor()->getElement();
                     ?>
                     <div class="w-100 p-32 d-f fd-c rg-16 bc-FAFAFA r-12 xl:r-24">
-                        <div class="w-100 ff-ud tt-l xl:f-24 ftw-5">Автор статьи</div>
+                        <div class="w-100 ff-ud xl:f-24 ftw-5">Автор статьи</div>
                         <div class="w-100 d-f ai-c cg-16">
                             <?if(!empty($autor->getPreviewPicture())):?>
                                 <?=Data::getImageId($autor->getPreviewPicture(), [
@@ -151,7 +151,7 @@ if(!empty($pageBlog->getBan()) && !empty($pageBlog->getBan()->getValue())):
                                             "class" => "w-100 h-100 r-12 xl:r-24 oft-cv op-c",
                                         ]);?>
                                         <div class="w-100 h-100 pn-a t-0 rt-0 b-0 l-0 p-32 d-f fd-c rg-32">
-                                            <div class="w-100 fg-1 ff-ud tt-l f-18 lg:f-20 ftw-5"><?=$workBanner->getName()?></div>
+                                            <div class="w-100 fg-1 ff-ud f-18 lg:f-20 ftw-5"><?=$workBanner->getName()?></div>
                                             <?if(!empty($workBanner->getLink()) && !empty($workBanner->getLink()->getValue())):?>
                                                 <div class="w-100 d-f jc-s">
                                                     <a href="<?=$workBanner->getLink()->getValue()?>" class="pby-16 pix-32 xl:pby-24 xl:pix-48 bc-527CC8 h:bc-w bw-2 bs-s bcr-527CC8 xl:f-18 r-12 h:r-32 xl:h-r-48 c-w h:c-dt ff-ud ftw-6 ta-c tt-l lh-1 tn-all-3"><?=$workBanner->getLink()->getDescription()?></a>
@@ -172,7 +172,7 @@ if(!empty($pageBlog->getBan()) && !empty($pageBlog->getBan()->getValue())):
                                         ]);?>
                                         <div class="w-100 p-32 d-f fd-c rg-32 fg-1">
                                             <div class="w-100 d-f fd-c rg-16 fg-1 c-w">
-                                                <div class="ff-ud tt-l f-18 lg:f-20 ftw-5 lh-nl"><?=$orderBanner->getName()?></div>
+                                                <div class="ff-ud f-18 lg:f-20 ftw-5 lh-nl"><?=$orderBanner->getName()?></div>
                                                 <?if(!empty($orderBanner->getPreviewText())):?>
                                                     <div class="f-14"><?=$orderBanner->getPreviewText()?></div>
                                                 <?endif;?>
@@ -238,7 +238,7 @@ $APPLICATION->AddChainItem(strip_tags($pageBlog->getName()), "");
 
 		let it = document.createElement('li');
 		let link = document.createElement('a');
-		link.classList.add('lh-1', 'd-f', 'ftw-4', 'tdt-1', 'tuo-8', 'tdc-py', 'h:tdl-u', 'tn-all-3');
+		link.classList.add('d-f', 'ftw-4', 'tdt-1', 'tuo-4', 'tdc-py', 'h:tdl-u', 'tn-all-3');
 
 		switch(item.tagName)
 		{

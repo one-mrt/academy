@@ -43,7 +43,7 @@ if(!empty($banner) && !empty($banner->getId())):?>
                                 </div>
 
                                 <div class="w-100 h-100 d-f fd-c jc-c rg-24 pby-48 xl:pby-86 fg-1">
-                                    <h2 class="mb-0 ftw-6 xl:f-36 ff-ud tt-l lh-1.125 ls--1"><?=$banner->getName()?></h2>
+                                    <h2 class="<?=comp::get("h2")?>"><?=$banner->getName()?></h2>
                                     <?if(!empty($banner->getPreviewText())):?>
                                         <div class="f-12 lg:f-14 xxl:f-18"><?=$banner->getPreviewText()?></div>
                                     <?endif?>

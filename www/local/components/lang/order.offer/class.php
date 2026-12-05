@@ -243,14 +243,15 @@ class LangOrderOffer extends CBitrixComponent
 
         if(!$this->isError()) {
             $service = $this->apiService::query()
-                ->setSelect(['ID', 'CODE', 'uex.VALUE'])
+                ->setSelect(['ID', 'CODE', 'uex.VALUE', 'STATUS.RESPONSIBLE_ID'])
                 ->where('order.VALUE', $this->arResult['orderId'])
                 ->where('ID', $this->arResult['serviceId'])
+                ->registerRuntimeField((new Reference('STATUS', Order::class, Join::on('this.order.VALUE', 'ref.ID')))->configureJoinType(Join::TYPE_INNER))
                 ->fetchObject();
 
             if(!empty($service) && !empty($service->getId())) {
                 $this->arResult['orderUrl'] = "/order/{$service->getCode()}/";
-                $this->arResult['selected'] = $service->getUex()?->getValue();
+                $this->arResult['selected'] = $service->get('STATUS')?->getResponsibleId();
             } else {
                 $this->arResult['error'][] = "Нет такого заказа";
             }
@@ -442,7 +443,9 @@ class LangOrderOffer extends CBitrixComponent
                     $time = $dayMillisec - strtotime(date('d.m.Y H:i:s'));
                     $timeEnd = $dayMillisec - $time;
 
-                    $this->arResult['offer'][$offer->getId()] = [
+                    $resultOffer =& $this->arResult['offer'][$offer->getId()];
+
+                    $resultOffer = [
                         'id' => $offer->getId(),
                         'user' => $this->getUser($offer),
                         'comment' => $offer->getPreviewText(),
@@ -452,6 +455,12 @@ class LangOrderOffer extends CBitrixComponent
                         'preorder' => $offer->getSel()?->getValue() == 'Y' ? 'y' : 'n',
                         'timeEnd' => $diff,
                     ];
+
+                    if(!empty($diff) && empty($diff->invert) && (intval($diff->h) > 0 || intval($diff->i) > 0 || intval($diff->s) > 0)) {
+                        $resultOffer['timeH'] = intval($diff->h);
+                        $resultOffer['timeM'] = intval($diff->i);
+                        $resultOffer['timeS'] = intval($diff->s);
+                    }
 
                     if($offer->getCreatedBy() == $this->arResult['selected']) {
                         $this->arResult['offer'][$offer->getId()]['selected'] = 'y';

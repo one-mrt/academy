@@ -26,7 +26,7 @@ if(!empty($arParams['sectionId'])):
                             <div class="w-100 xl:w-6/12 <?=comp::get('setcol')?>">
                                 <div class="lang-faq--item w-100 d-f fd-c r-12 bc-w of-h bw-1 bs-s bcr-c5c5c566" <?=Util::iblockElementEditAddId($item)?>>
                                     <div class="lang-faq--title d-f ai-c cg-16 pt-16 pr-24 pb-16 pl-24 r-12 cr-p h:bc-dt h:c-w tn-all-3">
-                                        <div class="w-100 fg-1 ff-ud lg:f-20 ftw-5 ta-l tt-l ls--1"><?=$item->getName()?></div>
+                                        <div class="<?=comp::get("titleFaq")?>"><?=$item->getName()?></div>
                                         <div class="fg-0">
                                             <div class="lang-faq--icon d-f r-100% bi-pyg h:bc-py c-w p-12 tn-all-3">
                                                 <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg"><line y1="8" x2="16" y2="8"/><line x1="8" y1="16" x2="8"/></svg>

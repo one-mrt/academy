@@ -70,8 +70,70 @@ LG.OrderOfferAdd = class extends LG.Modal
                     this.offerList[k].item
                         ?.querySelector('.answer--accept')
                         ?.addEventListener('click', this.acceptConfirm.bind(this, this.offerList[k]))
+
+                    this.timerStart(this.offerList[k].item)
                 }
             }
+        }
+    }
+
+    timerCode(item, ho = 0, mn = 0, sec = 0) {
+        let timer = item.timer
+
+        clearTimeout(timer?.id)
+
+        if(timer.hour && timer.minute && timer.second && (ho > 0 || mn > 0 || sec > 0)) {
+
+            timer.hour.innerText = ho < 10 ? `0${ho}` : ho
+            timer.minute.innerText = mn < 10 ? `0${mn}` : mn
+            timer.second.innerText = sec < 10 ? `0${sec}` : sec
+
+            if(sec > 0) {
+                sec--
+                timer.id = setTimeout(this.timerCode.bind(this, item, ho, mn, sec), 1000)
+            } else if(mn > 0) {
+                mn--
+                sec = 59
+
+                if(mn >= 0) {
+                    timer.id = setTimeout(this.timerCode.bind(this, item, ho, mn, sec), 1000)
+                } else {
+                    timer.minute.innerText = '00'
+                    timer.second.innerText = '00'
+                }
+            } else {
+                ho--
+                mn = 59
+                sec = 59
+
+                if(ho >= 0) {
+                    timer.id = setTimeout(this.timerCode.bind(this, item, ho, mn, sec), 1000)
+                } else {
+                    timer.hour.innerText = '00'
+                    timer.minute.innerText = '00'
+                    timer.second.innerText = '00'
+                }
+            }
+        } else if(timer.container) {
+            timer.container.innerHTML = `<span>Предложение больше не действительно и скоро снимется</span>`
+        }
+    }
+
+    timerStart(item) {
+        if(item) {
+            item.timer = {
+                container: item?.querySelector('.offer--timer'),
+                hour: item?.querySelector('.offer--hour'),
+                minute: item?.querySelector('.offer--minute'),
+                second: item?.querySelector('.offer--seconds'),
+                id: undefined
+            }
+
+            let ho = Number(item.timer.hour ? item.timer.hour?.innerText : 0)
+            let mn = Number(item.timer.minute ? item.timer.minute?.innerText : 0)
+            let sec = Number(item.timer.second ? item.timer.second?.innerText : 0)
+
+            this.timerCode(item, ho, mn, sec)
         }
     }
 
@@ -101,8 +163,6 @@ LG.OrderOfferAdd = class extends LG.Modal
         this.loadData.append('cancel', 'y')
 
         this.sendActionOffer()
-
-        // console.info(this.offerList)
     }
 
     cancelConfirm(ofr) {

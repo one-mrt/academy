@@ -97,7 +97,11 @@ if($USER->IsAdmin() && $_GET['langUpdate'] == 'y'):?>
                     'h': 'height',
                     'oy': 'opacity',
                 }
-            }
+            },
+            component: {
+                reboot: '',
+            },
+            // clear: 'c-i_a tdl-n_a bc-t_a h:tdl-n_a mt-0_p b:bsg-b_* ar:bsg-b_* bsg-b_* mt-0_h1 mt-0_h2 mt-0_h3 mt-0_h4 mt-0_h5 mt-0_h6'
         });
     </script>
 <?endif;?>

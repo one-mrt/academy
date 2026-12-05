@@ -49,24 +49,52 @@ Extension::load(['ui.text-editor']);
             <div class="w-100 pr-16 pl-16 fg-0 fs-0">
                 <div class="w-100 pn-r d-f fd-c rg-12">
                     <label for="typeWork" class="mb-0 c-8c94a8 f-12">Выберите тип работы <span class="c-c90536">*</span></label>
-                    <select id="typeWork" name="type" class="w-100 pt-16 pr-48 pb-16 pl-24 r-8 bw-1 bs-s bcr-C5C5C5 h:bcr-py c-dt tn-all-3 ap-n" placeholder="Тип работы" required>
-                        <option value="">Выбрать</option>
-                        <?foreach($arResult['typeWork'] as $idType => $type):?>
-                            <option value="<?=$idType?>" <?=($arResult['type'] == $idType) ? 'selected' : ''?>><?=$type?></option>
-                        <?endforeach?>
-                    </select>
+
+                    <div class="order-select--list w-100 pn-r">
+
+                        <div class="lang-select--close w-100 h-100 pn-f t-0 rt-0 b-0 l-0 d-n z-2"></div>
+                        <div class="lang-select--items w-100 mxh-200px ofw-h r-8 d-n d-f fd-c pn-a t-0 l-0 pt-52 bc-w bw-1 bs-s bcr-C5C5C5 z-2">
+                            <div class="w-100 h-100 d-f fd-c ofy-a f-14">
+                                <?foreach($arResult['typeWork'] as $idType => $type):?>
+                                    <label for="type<?=$idType?>" class="lang-select--item m-0 pby-8 pix-24 cr-p h:bc-py h:c-w tn-all-3">
+                                        <input class="d-n" type="radio" name="type" value="<?=$idType?>" id="type<?=$idType?>" required
+                                        <?=($arResult['type'] == $idType) ? 'checked' : ''?>>
+                                        <div class="lang-select--name"><?=$type?></div>
+                                    </label>
+                                <?endforeach?>
+                            </div>
+                        </div>
+
+                        <input id="typeWork" class="lang-select--text w-100 pt-16 pr-24 pb-16 pl-24 r-8 bw-1 bs-s bcr-C5C5C5 h:bcr-py c-dt tn-all-3 pn-r z-2"
+                            type="text" name="type" maxlength="255" value="<?=!empty($arResult['type']) ? $arResult['typeWork'][$arResult['type']] : ''?>"
+                            placeholder="Тип работы" required>
+
+                    </div>
+
                 </div>
             </div>
 
             <div class="w-100 pr-16 pl-16 fg-0 fs-0">
                 <div class="w-100 pn-r d-f fd-c rg-12">
                     <label for="orderSpec" class="mb-0 c-8c94a8 f-12">Выберите наименование предмета <span class="c-c90536">*</span></label>
-                    <select id="orderSpec" name="spec" class="w-100 pt-16 pr-48 pb-16 pl-24 r-8 bw-1 bs-s bcr-C5C5C5 h:bcr-py c-dt tn-all-3 ap-n" placeholder="Наименование предмета" required>
-                        <option value="">Выбрать</option>
-                        <?foreach($arResult['specList'] as $idSpec => $spec):?>
-                            <option value="<?=$idSpec?>" <?=($arResult['spec'] == $idSpec) ? 'selected' : ''?>><?=$spec?></option>
-                        <?endforeach?>
-                    </select>
+                    <div class="order-select--list w-100 pn-r">
+                        <div class="lang-select--close w-100 h-100 pn-f t-0 rt-0 b-0 l-0 d-n z-1"></div>
+                        <div class="lang-select--items w-100 mxh-200px ofw-h r-8 d-n d-f fd-c pn-a t-0 l-0 pt-52 bc-w bw-1 bs-s bcr-C5C5C5 z-1">
+                            <div class="w-100 h-100 d-f fd-c ofy-a f-14">
+                                <?foreach($arResult['specList'] as $idType => $type):?>
+                                    <label for="spec<?=$idType?>" class="lang-select--item m-0 pby-8 pix-24 cr-p h:bc-py h:c-w tn-all-3">
+                                        <input class="d-n" type="radio" name="type" value="<?=$idType?>" id="spec<?=$idType?>" required
+                                        <?=($arResult['spec'] == $idType) ? 'checked' : ''?>>
+                                        <div class="lang-select--name"><?=$type?></div>
+                                    </label>
+                                <?endforeach?>
+                            </div>
+                        </div>
+
+                        <input id="orderSpec" class="lang-select--text w-100 pt-16 pr-24 pb-16 pl-24 r-8 bw-1 bs-s bcr-C5C5C5 h:bcr-py c-dt tn-all-3 pn-r z-1"
+                            type="text" name="spec" maxlength="255" value="<?=!empty($arResult['spec']) ? $arResult['specList'][$arResult['spec']] : ''?>"
+                            placeholder="Наименование предмета" required>
+                    </div>
                 </div>
             </div>
 
@@ -79,7 +107,7 @@ Extension::load(['ui.text-editor']);
             </div>
 
             <div class="w-100 pr-16 pl-16 fg-0 fs-0 d-f fd-c rg-12">
-                <label for="orderDescription" class="mb-0 c-8c94a8 f-12">Опишите что нужно сделать</label>
+                <label for="orderDescription" class="mb-0 c-8c94a8 f-12">Опишите что нужно сделать <span class="c-c90536">*</span></label>
                 <div class="lang-order--description w-100">
                     <input id="orderDescription" name="description" class="description--input w-100 pt-16 pr-24 pb-16 pl-24 r-8 bw-1 bs-s bcr-C5C5C5 h:bcr-py c-dt tn-all-3 d-n" value="<?=$arResult['description']?>">
                 </div>

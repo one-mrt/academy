@@ -12,10 +12,29 @@ LG.LKOrderAddReview = class extends LG.Modal
     next
     prev
     charLength
+    updateEvents = ['langOrderStatusUpdate', 'langOrderUpdate']
+    util
 
     constructor() {
         super()
-        
+        this.util = new LG.Util()
+        this.initReview()
+        this.initEvent()
+    }
+
+    initEvent() {
+        // for (let event of this.updateEvents) {
+        //     BX.PULL.subscribe({
+        //         moduleId: "sale",
+        //         command: event,
+        //         callback: this.initReview.bind(this, event)
+        //     })
+        // }
+
+        this.util.receive('onLangOrderUpdateAfter', window, this.initReview.bind(this))
+    }
+
+    initReview() {
         this.orderId = LG.LKOrderData.id
         this.serviceId = LG.LKOrderData.serviceId
 
@@ -111,6 +130,8 @@ LG.LKOrderAddReview = class extends LG.Modal
         this.scores?.forEach(score => {
             score._this = this
             score.addEventListener('mouseenter', this.changeScore.bind(score))
+
+            score.querySelector('.review--score')?.addEventListener('change', this.changeScore.bind(score))
         })
     }
 

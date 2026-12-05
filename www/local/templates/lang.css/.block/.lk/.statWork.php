@@ -85,7 +85,7 @@ $orderTitle = Data::getElementObject($langText, ['NAME'], ['ID' => 260]);
 
 <div class="w-100 d-f fd-c rg-24 xl:rg-32">
     <?if(!empty($orderTitle)):?>
-        <h2 class="mb-0 ff-ud f-16 sm:f-20 tt-l ftw-6" <?=Data::iblockElementEditAddId($orderTitle)?>><?=$orderTitle->getName()?></h2>
+        <h2 class="<?=comp::get("titleExpertBlock")?>" <?=Data::iblockElementEditAddId($orderTitle)?>><?=$orderTitle->getName()?></h2>
     <?endif;?>
     <div class="w-100">
         <div class="<?=comp::get("row")?> rg-32">

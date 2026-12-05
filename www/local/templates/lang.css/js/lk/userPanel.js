@@ -134,7 +134,7 @@ LG.userPanel = class
                 moduleId: 'im',
                 command: this.eventNotify[k],
                 callback: (data) => {
-                    this.updateCounter(data.counter, 'NOTIFY')
+                    this.updateCounter(data.counter ?? data.newCounter, 'NOTIFY')
                 }
             });
         }

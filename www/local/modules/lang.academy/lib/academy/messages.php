@@ -1,17 +1,11 @@
 <?
 namespace Lang\Academy;
 
-// use Bitrix\Sale\Order;
 use Bitrix\Main\Loader;
-// use Bitrix\Main\UserTable;
-// use Bitrix\Sale\PaySystem;
-// use Bitrix\Catalog\Model\Price;
 use Bitrix\Main\Localization\Loc;
 use Lang\Main\Iblock\Util as Data;
-// use Bitrix\Main\Engine\CurrentUser;
-// use Bitrix\Main\Engine\Response\Redirect;
-// use Bitrix\Sale\Internals\StatusLangTable;
-// use Bitrix\Pull\Event as PullEvent;
+use Bitrix\Im\V2\Chat as ChatV2;
+use Bitrix\Im\V2\Message as MessageV2;
 
 use Bitrix\Main\SiteTable;
 
@@ -35,6 +29,16 @@ class Messages {
         }
 
         return $serverName;
+    }
+
+    private static function getButtonOrder(?array $param = []): array
+    {
+        return [[
+            'TEXT' => 'Перейти к заказу',
+            'LINK' => $param['urlOrder'],
+            'BG_COLOR' => '#724A98',
+            'TEXT_COLOR' => '#FFF',
+        ]];
     }
 
     /**
@@ -97,13 +101,21 @@ class Messages {
     public static function addOrderCustomer(array $param)
     {
         $serverName = self::getSite();
-        $param = [
-            'USER_ID' => $param['user'],
-            'CHAT_ID' => $param['chatId'],
-            'MESSAGE' => "[url={$serverName}{$param['urlExpert']}]{$param['expertName']}[/url] создал(а) заказ [url={$param['urlOrder']}]№{$param['orderId']}[/url]"
-        ];
+        $chat = ChatV2::getInstance($param['chatId']);
 
-        return \CIMChat::AddSystemMessage($param);
+        $message = (new MessageV2())
+            ->setChat($chat)
+            ->setAuthorId($param['user'])
+            ->setMessage("[url={$serverName}{$param['urlExpert']}]{$param['expertName']}[/url] создал(а) заказ [url={$param['urlOrder']}]№{$param['orderId']}[/url]")
+            ->setKeyboard(self::getButtonOrder($param));
+
+        $result = $chat->sendMessage($message);
+        
+        if (!$result->isSuccess()) {
+            return null;
+        } else {
+            $result->getMessageId();
+        }
     }
 
     public static function statusDraft(array $param)

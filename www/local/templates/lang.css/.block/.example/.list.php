@@ -26,7 +26,7 @@ if(!empty($exampleList) && !empty($exampleList->getIdList())):?>
 
                                 <div class="w-100 d-f fw-w md:fw-n ai-c rg-16 cg-24">
                                     <?if(!empty($example->getTp()->getItem()->getValue())):?>
-                                        <div class="f-20 bi-pyg bgc-t tf-t ff-ud tt-l ftw-5 lh-1 o-2 md:o-1 w-100 md:w-a"><?=$example->getTp()->getItem()->getValue()?></div>
+                                        <div class="f-20 bi-pyg bgc-t tf-t ff-ud ftw-5 lh-1.125 o-2 md:o-1 w-100 md:w-a"><?=$example->getTp()->getItem()->getValue()?></div>
                                     <?endif;?>
                                     <?if(!empty($example->getSpec()) && !empty($example->getSpec()->getElement())):?>
                                         <div class="f-8 pt-4 pr-8 pb-4 pl-8 r-4 bi-sbb c-w lh-1 o-1 md:o-2 ws-nw"><?=$example->getSpec()->getElement()->getName()?></div>

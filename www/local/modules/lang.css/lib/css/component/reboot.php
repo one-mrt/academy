@@ -1,6 +1,6 @@
 <?
-$cssComponent['reboot'] = "lh-1.5 ftw-4 c-i_a tdl-n_a bc-t_a h:tdl-n_a mt-0_p b:bsg-b_* ar:bsg-b_* bsg-b_*";
-$cssComponent['reboot'] .= " mt-0_h1 mt-0_h2 mt-0_h3 mt-0_h4 mt-0_h5 mt-0_h6";
+$cssComponent['reboot'] = "lh-1.5 ftw-4 c-i^a tdl-n^a bc-t^a h:tdl-n^a mt-0^p b:bsg-b^* ar:bsg-b^* bsg-b^*";
+$cssComponent['reboot'] .= " mt-0^h1 mt-0^h2 mt-0^h3 mt-0^h4 mt-0^h5 mt-0^h6";
 $cssComponent['reboot'] .= "";
 $cssComponent['reboot'] .= "";
 $cssComponent['reboot'] .= "";

@@ -162,7 +162,7 @@ $templatePath = $_SERVER['DOCUMENT_ROOT'] . SITE_TEMPLATE_PATH;
                 <?$order = $APPLICATION->IncludeComponent("lang:lk.order.detail", "", ['order' => $arParams['order']], false,['HIDE_ICONS' => 'Y'])?>
             </div>
             <div class="w-100 lg:w-5/12 <?=comp::get("setcol")?>">
-                <div class="dialog--content w-100 h-100 d-f fd-c rg-24 bc-fafafa r-12 mnh-400px xl:mnh-700px of-h">
+                <div class="dialog--content w-100 h-100 d-f fd-c rg-24 bc-fafafa r-12 mnh-400px xl:mnh-700px mxh-80vh of-h">
                     <div class="order--dialog w-100 h-100 fg-1"></div>
                 </div>
             </div>
