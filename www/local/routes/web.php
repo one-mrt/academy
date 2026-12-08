@@ -14,9 +14,14 @@ return static function(RoutingConfigurator $routes)
     $routes->prefix("service")->group(static function(RoutingConfigurator $routes) {
         $routes->get('', [Page::class, 'list']);
 
-        $routes->prefix("{code}")->where('code', '([a-z0-9_-]+)')
+        $routes->prefix("{section}")->where('code', '([a-z0-9_-]+)')
             ->group(static function(RoutingConfigurator $routes) {
-                $routes->get('', [Page::class, 'detail']);
+                $routes->get('', [Page::class, 'sectionService']);
+
+                $routes->prefix("{code}")->where('code', '([a-z0-9_-]+)')
+                    ->group(static function(RoutingConfigurator $routes) {
+                        $routes->get('', [Page::class, 'detailService']);
+                    });
             });
     });
 

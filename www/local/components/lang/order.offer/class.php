@@ -9,6 +9,7 @@ use Bitrix\Main\Engine\Response\Redirect;
 
 use Bitrix\Main\ORM\Query\Join;
 use Bitrix\Main\ORM\Query\Query;
+use Bitrix\Main\ORM\Fields\ExpressionField;
 use Bitrix\Main\ORM\Fields\Relations\Reference;
 
 use Bitrix\Pull\Event as PullEvent;
@@ -293,6 +294,16 @@ class LangOrderOffer extends CBitrixComponent
                 'customer' => $this->arResult['customer'],
             ]
         ]);
+
+        PullEvent::add($toUser, [
+            'module_id' => 'sale',
+            'command' => 'langOrderUpdate',
+            'params' => [
+                'id' => $this->arResult['orderId'],
+                'serviceId' => $this->arResult['serviceId'],
+                'updateField' => 'all',
+            ]
+        ]);
     }
 
     private function setOffer()
@@ -349,10 +360,19 @@ class LangOrderOffer extends CBitrixComponent
             $userName = $user?->getLogin();
         }
 
+        $orderStat = Order::getList([
+            'select' => [new ExpressionField('cn', 'COUNT(%s)', ['STATUS_ID'])],
+            'filter' => ['RESPONSIBLE_ID' => $user->getId(), "STATUS_ID" => ["F"]],
+            'cache' => Data::getCache(0)
+        ])->fetch();
+
         return [
             'name' => $userName,
             'photo' => $user->getPersonalPhoto(),
-            'url' => "/experts/{$user->getLogin()}/"
+            'url' => "/experts/{$user->getLogin()}/",
+            'score' => $user->getUfScore() ?? 0,
+            'count' => $user->getUfCount() ?? 0,
+            'order' => $orderStat['cn'] ?? 0
         ];
     }
 
@@ -409,6 +429,7 @@ class LangOrderOffer extends CBitrixComponent
                     'ID', 'PREVIEW_TEXT', 'DATE_CREATE', 'TIMESTAMP_X', 'CREATED_BY',
                     'ofr.VALUE', 'sum.VALUE', 'usr.VALUE', 'sel.VALUE', 'acp.VALUE',
                     'USER.NAME', 'USER.LAST_NAME', 'USER.LOGIN', 'USER.PERSONAL_PHOTO',
+                    'USER.UF_SCORE', 'USER.UF_COUNT', 'USER.ID'
                 ])
                 ->where('ACTIVE', 'Y')
                 ->where('ofr.VALUE', $this->arResult['serviceId'])

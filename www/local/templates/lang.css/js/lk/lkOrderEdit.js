@@ -6,7 +6,7 @@ LG.LKEditOrder = class extends LG.Modal
     chatId
     dialog
     info
-    updateEvents = ['langOrderStatusUpdate', 'langOrderUpdate']
+    updateEvents = ['langOrderStatusUpdate', 'langOrderUpdate', 'langOrderPublicUpdate']
     util
 
     constructor() {

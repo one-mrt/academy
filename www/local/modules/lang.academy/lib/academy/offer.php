@@ -194,6 +194,16 @@ class Offer
                 'customer' => $this->customer
             ]
         ]);
+
+        PullEvent::add($this->answer, [
+            'module_id' => 'sale',
+            'command' => 'langOrderUpdate',
+            'params' => [
+                'id' => $this->orderId,
+                'serviceId' => $this->serviceId,
+                'updateField' => 'all',
+            ]
+        ]);
     }
 
     /**
@@ -225,6 +235,16 @@ class Offer
                 'customer' => $this->customer,
             ]
         ]);
+
+        PullEvent::add($this->customer, [
+            'module_id' => 'sale',
+            'command' => 'langOrderUpdate',
+            'params' => [
+                'id' => $this->orderId,
+                'serviceId' => $this->serviceId,
+                'updateField' => 'all',
+            ]
+        ]);
     }
 
     /**
@@ -253,6 +273,16 @@ class Offer
                 'offerId' => $this->offerId,
                 'serviceId' => $this->serviceId,
                 'customer' => $this->customer
+            ]
+        ]);
+
+        PullEvent::add($this->answer, [
+            'module_id' => 'sale',
+            'command' => 'langOrderUpdate',
+            'params' => [
+                'id' => $this->orderId,
+                'serviceId' => $this->serviceId,
+                'updateField' => 'all',
             ]
         ]);
     }

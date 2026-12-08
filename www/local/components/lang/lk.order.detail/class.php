@@ -14,6 +14,7 @@ use Bitrix\Main\Engine\CurrentUser;
 use Bitrix\Catalog\PriceTable as Price;
 use Bitrix\Sale\Internals\StatusLangTable;
 use Bitrix\Main\ORM\Fields\Relations\Reference;
+use Bitrix\Main\ORM\Fields\ExpressionField;
 
 Loader::includeModule("sale");
 
@@ -77,13 +78,14 @@ class LangLkOrderDetail extends CBitrixComponent
     {
         global $APPLICATION;
 
+        $this->arResult['detailUrl'] = Data::getDetailPageUrlApiCode($this->langServiceOrder, $this->order);
         $seo = Data::getSeoPropertyElement($this->langServiceOrder, $this->order->getId());
 
         $APPLICATION->SetTitle(strip_tags($seo['ELEMENT_PAGE_TITLE']));
         $APPLICATION->SetPageProperty("title", strip_tags($seo['ELEMENT_META_TITLE']));
         $APPLICATION->SetPageProperty("description", strip_tags($seo['ELEMENT_META_DESCRIPTION']));
         $APPLICATION->SetPageProperty("keywords", strip_tags($seo['ELEMENT_META_KEYWORDS']));
-        $APPLICATION->AddChainItem(strip_tags($seo['ELEMENT_PAGE_TITLE']), Data::getDetailPageUrlApiCode($this->langServiceOrder, $this->order));
+        $APPLICATION->AddChainItem(strip_tags($seo['ELEMENT_PAGE_TITLE']), $this->arResult['detailUrl']);
         \CIBlockElement::CounterInc($this->order->getId());
     }
 
@@ -319,8 +321,28 @@ class LangLkOrderDetail extends CBitrixComponent
                 $this->arResult['pay'] = 'y';
             }
 
-            if(empty($this->arResult['order']['review']) && !empty($this->arResult['order']['answerId']) && $this->arResult['order']['statusId'] == 'F') {
+            if(empty($this->arResult['order']['review'])
+                && !empty($this->arResult['order']['answerId'])
+                && $this->arResult['order']['statusId'] == 'F') {
                 $this->arResult['reviewAdd'] = 'y';
+            }
+
+            if(($this->arResult['order']['statusId'] == "N" || $this->arResult['order']['statusId'] == "PE")
+                && empty($this->order->get('STATUS')->getResponsibleId())) {
+
+                $offerCount = Data::getTableString($this->langOfferOrder)::query()
+                    ->setSelect(['cn'])
+                    ->where('ofr.VALUE', $this->order->getId())
+                    ->where('ACTIVE', 'Y')
+                    ->registerRuntimeField((new ExpressionField('cn', 'COUNT(*)')))
+                    ->setGroup('ofr.VALUE')
+                    ->fetch();
+
+                if(!empty($offerCount)) {
+                    $this->arResult['offerCount'] = $offerCount['cn'];
+                } else {
+                    $this->arResult['offerCount'] = 0;
+                }
             }
         }
     }
@@ -366,8 +388,8 @@ class LangLkOrderDetail extends CBitrixComponent
             $this->getOrder();
 
             if(empty($this->arResult['error'])) {
-                $this->includeComponentTemplate();
                 $this->setSeo();
+                $this->includeComponentTemplate();
 
                 return $this->arResult['order'];
             }

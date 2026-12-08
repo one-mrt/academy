@@ -110,7 +110,7 @@ class Messages {
             ->setKeyboard(self::getButtonOrder($param));
 
         $result = $chat->sendMessage($message);
-        
+
         if (!$result->isSuccess()) {
             return null;
         } else {
@@ -469,7 +469,7 @@ class Messages {
             "NOTIFY_TYPE" => IM_NOTIFY_SYSTEM,
             "NOTIFY_MODULE" => "im",
             "NOTIFY_TAG" => "order|system|status|pay|{$param['orderId']}|{$param['status']}",
-            'NOTIFY_MESSAGE' => "Статус заказа [url={$serverName}{$param['orderUrl']}]№{$param['orderId']}[/url] изменился на [color=#c90536][b]«{$param['status']}»[/b][/color]. Пора оплатить заказ!"
+            'NOTIFY_MESSAGE' => "Статус заказа [url={$serverName}{$param['orderUrl']}]№{$param['orderId']}[/url] изменился на [color=#c90536][b]«{$param['status']}»[/b][/color].[br][url={$serverName}{$param['orderUrl']}]Перейти в заказ для оплаты[/url]"
         ];
 
         return \CIMNotify::Add($param);
@@ -486,7 +486,7 @@ class Messages {
             "NOTIFY_TYPE" => IM_NOTIFY_CONFIRM,
             "NOTIFY_MODULE" => "im",
             "NOTIFY_TAG" => $param['tag'],
-            "NOTIFY_MESSAGE" => "По вашему заказу [url={$link}]№{$param['orderId']}[/url] поступило предложение на сумму [b]{$param['sum']}[/b]",
+            "NOTIFY_MESSAGE" => "По вашему заказу [url={$link}]№{$param['orderId']}[/url] поступило предложение на сумму [b]{$param['sum']}[/b][br][url={$link}#LangOfferList]Посмотреть предложение[/url]",
             "NOTIFY_BUTTONS" => [
                 ['TITLE' => 'Принять', 'VALUE' => 'Y', 'TYPE' => 'accept'],
                 ['TITLE' => 'Отказаться', 'VALUE' => 'N', 'TYPE' => 'cancel']

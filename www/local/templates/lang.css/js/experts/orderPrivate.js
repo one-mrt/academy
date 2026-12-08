@@ -14,10 +14,9 @@ LG.AddOrder = class extends LG.Dialog
         super()
         this.user = LG?.ExpertData?.userId
         this.btn = document.querySelector('.lang-order--private')
-        this.public = document.querySelector('.lang-order--add')
         this.btn?.addEventListener('click', this.initOrder.bind(this))
-        this.public?.addEventListener('click', this.initOrderAdd.bind(this))
         this.select = LG.selectList
+        this.initPublic()
     }
 
     updateData() {
@@ -30,6 +29,10 @@ LG.AddOrder = class extends LG.Dialog
         this.updateData()
         this.loadData.append('toUser', this.user)
         this.loadData.append('private', 'y')
+    }
+
+    initPublic() {
+        document.querySelectorAll('.lang-order--add')?.forEach(el => el.addEventListener('click', this.initOrderAdd.bind(this)))
     }
 
     initOrder() {

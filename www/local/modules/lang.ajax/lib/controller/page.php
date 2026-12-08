@@ -193,6 +193,18 @@ final class Page extends Controller
 		return $this->renderComponentAjax('lang:blog', '', ['type' => 'ajax'], [], ['next']);
 	}
 
+	#[Prefilters([new Csrf(tokenName: 'sessid', returnNew: false)])]
+	public function getServiceAction(): ComponentResponse
+	{
+		return $this->renderComponentAjax('lang:service', '', ['type' => 'ajax'], [], ['next']);
+	}
+
+	#[Prefilters([new Csrf(tokenName: 'sessid', returnNew: false)])]
+	public function getServiceSectionAction(): ComponentResponse
+	{
+		return $this->renderComponentAjax('lang:service.section', '', ['type' => 'ajax'], [], ['next']);
+	}
+
 	#[Prefilters([new Authentication(), new Csrf(tokenName: 'sessid', returnNew: false)])]
 	public function getOrderDetailAction(): ComponentResponse
 	{

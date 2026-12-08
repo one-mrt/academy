@@ -12,9 +12,10 @@ $langReview = "LangReview{$lang}";
 
 $service = Data::getElementObject($langService,
     [
-        'NAME', 'ban.VALUE', 'sum.VALUE', 'time.VALUE', 'orig.VALUE', 'gost.VALUE', 'dor.VALUE',
-        'srav.VALUE', 'edge.VALUE', 'price.VALUE', 'rev.VALUE', 'exm.VALUE', 'step.VALUE', 'edg.VALUE',
-        'unq.VALUE', 'seo.VALUE', 'faq.VALUE', 'art.VALUE'
+        'NAME', 'ban.VALUE', 'srav.VALUE', 'edge.VALUE', 'price.VALUE', 'rev.VALUE', 'exm.VALUE',
+        'step.VALUE', 'edg.VALUE', 'unq.VALUE', 'seo.VALUE', 'faq.VALUE', 'art.VALUE',
+        'sum.VALUE', 'time.VALUE', 'orig.VALUE', 'gost.VALUE', 'dor.VALUE',
+        'sum.IBLOCK_PROPERTY_ID', 'time.IBLOCK_PROPERTY_ID', 'orig.IBLOCK_PROPERTY_ID', 'gost.IBLOCK_PROPERTY_ID', 'dor.IBLOCK_PROPERTY_ID',
     ],
     ['CODE' => $arParams['code']]
 );
@@ -118,11 +119,18 @@ $service = Data::getElementObject($langService,
 );?>
 
 <?
+$serviceS = Data::getSectionObject("LangService", ['select' => ['NAME'], 'filter' => ['CODE' => $arParams['section']]]);
 $seo = Data::getSeoPropertyElement($langService, $service->getId());
 
 $APPLICATION->SetTitle(strip_tags($seo['ELEMENT_PAGE_TITLE']));
 $APPLICATION->SetPageProperty("title", strip_tags($seo['ELEMENT_META_TITLE']));
 $APPLICATION->SetPageProperty("description", strip_tags($seo['ELEMENT_META_DESCRIPTION']));
 $APPLICATION->SetPageProperty("keywords", strip_tags($seo['ELEMENT_META_KEYWORDS']));
+
+if(!empty($serviceS)) {
+    $linkChain = Data::getIblockObject($langService, ['select' => ['SECTION_PAGE_URL']])?->getSectionPageUrl();
+    $APPLICATION->AddChainItem(strip_tags($serviceS->getName()), $linkChain);
+}
+
 $APPLICATION->AddChainItem(strip_tags($service->getName()), "");
 ?>

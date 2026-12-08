@@ -18,6 +18,8 @@ Loader::registerAutoLoadClasses(
         "Lang\Academy\CodeEmail" => "lib/academy/codeEmail.php",
         "Lang\Academy\ReviewRating" => "lib/academy/reviewRating.php",
         "Lang\Academy\Agent\OfferStatus" => "lib/academy/agent/offerStatus.php",
+        "Lang\Academy\Iblock\Property\CustomUserTypeElement" => "lib/academy/iblock/property/customUserTypeElement.php",
+        "Lang\Academy\Iblock\Property\CustomUserTypeSection" => "lib/academy/iblock/property/customUserTypeSection.php",
     ]
 );
 ?>

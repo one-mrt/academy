@@ -138,6 +138,25 @@ if(!empty($user->getId())):?>
         .bx-messenger-textarea-place {
             max-height: 12.5rem;
         }
+
+        .bx-im-notifications-item-bottom-no-subtitle-text {
+            line-height: 1.5;
+        }
+        a.bx-im-notifications-item-link {
+            display: inline-flex;
+            line-height: 1;
+            background-color: var(--cpy);
+            color: var(--cw);
+            padding: 0.125rem 0.25rem;
+            border-radius: 0.25rem;
+            border: 1px solid var(--cpy);
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+        a.bx-im-notifications-item-link:hover {
+            background-color: #fff;
+            color: #000;
+        }
     </style>
     
     <?$APPLICATION->IncludeComponent(

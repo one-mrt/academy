@@ -11,6 +11,9 @@ if(!empty($arParams['sectionId'])):
     $cardTitle = Data::getSectionObject($langText, ['select'=>['NAME', 'PICTURE'],'filter'=>['ID' => $arParams['sectionId']]]);
     $cardList = Data::getElementsObject($langText, ['select'=>['NAME', 'PREVIEW_TEXT', 'svg', 'link'],'filter'=>['IBLOCK_SECTION_ID' => $arParams['sectionId']]]);
     $user = CurrentUser::get();
+    $index = 0;
+
+    // $modBtn = ($indBtn > 0) ? comp::get('btnPurpleBorderLg') : comp::get("btnPurpleLg");
 
     if(!empty($cardList) && !empty($cardList->getIdList())):?>
         <section class="w-100">
@@ -48,9 +51,26 @@ if(!empty($arParams['sectionId'])):
                                                 <?if(!empty($card->getPreviewText())):?>
                                                     <div class="f-14 lg:f-12 xl:f-14 fg-1"><?=$card->getPreviewText()?></div>
                                                 <?endif;?>
-                                                <?if(!empty($card->getLink())&& empty($user->getId())):?>
-                                                    <button class="lang-form--reg <?=comp::get("btnBlueFillSm", "lg:f-10 xl:f-14 xxl:f-16", "xl:f-16")?>"><?=$card->getLink()->getDescription()?></button>
-                                                <?endif?>
+
+                                                <?if(!empty($card->getLink())):?>
+                                                    <?if($index == 0):?>
+                                                        <?if(empty($user->getId())):?>
+                                                            <button class="lang-form--reg <?=comp::get("btnBlueFillSm", "lg:f-10 xl:f-14", "xl:f-16")?>"><?=$card->getLink()->getDescription()?></button>
+                                                        <?else:?>
+                                                            <span class="ff-ud f-14 xl:f-16 ftw-6 tt-l lh-1 ta-c c-py">Вы уже зарегистрированы!</span>
+                                                        <?endif?>
+                                                    <?elseif($index == 1):?>
+                                                        <?if(!empty($user->getId())):?>
+                                                            <a href="<?=$card->getLink()?->getValue()?>" class="<?=comp::get("btnPurpleSm", '', 'xl:f-16')?>"><?=$card->getLink()?->getDescription()?></a>
+                                                        <?else:?>
+                                                            <button class="<?=($indBtn > 0) ? 'lang-form--reg' : 'lang-form--order-add'?> <?=comp::get("btnPurpleSm", '', 'xl:f-16')?>"><?=$card->getLink()?->getDescription()?></button>
+                                                        <?endif?>
+                                                    <?else:?>
+                                                        <a href="<?=$card->getLink()?->getValue()?>" class="<?=comp::get("btnPurpleSm", '', 'xl:f-16')?>"><?=$card->getLink()?->getDescription()?></a>
+                                                    <?endif;?>
+                                                <?endif;?>
+
+                                                <?$index++;?>
                                             </div>
                                         </div>
                                     </div>

@@ -19,7 +19,7 @@ $orderStat = BXOrder::getList([
     ],
     'filter' => ['USER_ID' => $user->getId(), "STATUS_ID" => ["F", 'CN']],
     "group" => ["USER_ID", "STATUS_ID"],
-    'cache' => Data::getCache(3600000)
+    'cache' => Data::getCache(0)
 ])->fetchAll();
 
 $workStat = Data::getTableString($langService)::query()

@@ -35,13 +35,18 @@ $order = &$arResult['order'];
         <div class="">
             <div class="order--status pn-r">
                 <div class="lang-status--close w-100 h-100 pn-f t-0 rt-0 b-0 l-0 z-1 d-f d-n bf-b6"></div>
-                <button title="Статус заказа" class="status--selected pix-12 pby-4 bc-py c-w m-0 bw-1 bs-s bcr-py r-999 lh-1 f-12 tt-l h:bc-w h:c-dt tn-all-3 pn-r z-2"><?=$order['status']?></button>
+                <button title="Статус заказа" class="status--selected pix-12 pby-4 d-f ai-c cg-8 bc-py c-w m-0 bw-1 bs-s bcr-py r-999 lh-1 f-12 tt-l h:bc-w h:c-dt tn-all-3 pn-r z-2">
+                    <span><?=$order['status']?></span>
+                    <div class="d-f">
+                        <svg width="10" height="5" viewBox="0 0 12 6" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M0.139094 0.209564C0.188802 0.149701 0.249453 0.100536 0.31758 0.0648784C0.385707 0.0292206 0.459973 0.00776926 0.536136 0.00175085C0.612299 -0.00426755 0.688864 0.00526513 0.761456 0.0298033C0.834047 0.0543414 0.901242 0.0934039 0.9592 0.144759L6.00696 4.60991L11.0547 0.144759C11.1724 0.0472545 11.3222 0.000805642 11.4725 0.0152315C11.6227 0.0296574 11.7617 0.103827 11.8599 0.222062C11.9582 0.340297 12.008 0.493331 11.9989 0.648812C11.9899 0.804293 11.9226 0.950036 11.8113 1.05523L6.38523 5.85561C6.27987 5.94879 6.1457 6 6.00696 6C5.86822 6 5.73405 5.94879 5.62869 5.85561L0.202656 1.05523C0.0857524 0.951635 0.0134738 0.804377 0.00170084 0.645809C-0.0100721 0.487242 0.0396238 0.330336 0.13987 0.209564" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+                    </div>
+                </button>
                 <?if(!empty($arResult['statusEdit'])):?>
                     <div class="status--list mnw-100 d-f d-n fd-c bc-w bw-1 bs-s bcr-py r-4 pn-a t-100% z-2">
                         <?foreach($arResult['statusEdit'] as $statusId => $statusName):?>
                             <div class="w-100 d-f">
                                 <input id="langStatus<?=$statusId?>" type="radio" name="status" class="d-n" value="<?=$statusId?>">
-                                <label for="langStatus<?=$statusId?>" class="w-100 m-0 f-12 tt-l pby-4 pix-12 cr-p ws-nw h:bc-py h:c-w h:bcr-py tn-all-3"><?=$statusName?></label>
+                                <label for="langStatus<?=$statusId?>" class="w-100 m-0 f-12 tt-l pby-6 pix-12 cr-p ws-nw h:bc-py h:c-w h:bcr-py tn-all-3"><?=$statusName?></label>
                             </div>
                         <?endforeach;?>
                     </div>
@@ -50,6 +55,21 @@ $order = &$arResult['order'];
         </div>
         <div title="№ заказ" class="xxl:f-20 <?=comp::get("fontUd")?>">#<?=$order['id']?></div>
     </div>
+
+    <?if(isset($arResult['offerCount'])):?>
+        <div class="w-100 d-f cg-16 p-16 r-12 f-14 bc-e8f0ff">
+            <div class="d-f c-py">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7.09 2.75a4 4 0 0 0-4 4v6.208a4 4 0 0 0 4 4h.093v3.792a.5.5 0 0 0 .839.368l4.52-4.16h4.369a4 4 0 0 0 4-4V6.75a4 4 0 0 0-4-4z"/></svg>
+            </div>
+            <div class="d-f fd-c rg-8 fg-1 lh-1">
+                <div class="ftw-5">Поступило <span class="ftw-6"><?=$arResult['offerCount']?></span> предложения</div>
+                <div class="c-8c94a8 f-12">Эксперты откликнулись на ваш заказ</div>
+            </div>
+            <div class="">
+                <a class="h:c-py tdt-1 tuo-4 tdc-py tn-all-3 tdl-u f-12" href="<?=$arResult['detailUrl']?>#LangOfferList" target="_blank">Смотреть предложения</a>
+            </div>
+        </div>
+    <?endif;?>
 
     <div class="w-100 bc-w p-16 r-12 f-14">
         <div class="<?=comp::get('row')?> rg-16">
@@ -60,7 +80,7 @@ $order = &$arResult['order'];
                 <?endif;?>
             </div>
             <div class="w-100 <?=comp::get("setcol")?> mxh-200px of-h">
-                <div class="w-100 lang-order--description mb-0|lc:p"><?=$order['description']?></div>
+                <div class="w-100 lang-order--description mb-0^lc:p"><?=$order['description']?></div>
             </div>
         </div>
     </div>
@@ -79,7 +99,7 @@ $order = &$arResult['order'];
                         <?foreach($order['file'] as $file):?>
                             <div class="w-4/12 sm:w-3/12 md:w-2/12 lg:w-3/12 xxl:w-2/12 pix-8 fg-0 fs-0">
                                 <a href="<?=$file['src']?>" class="w-100 h-100 pix-12 pby-16 d-f fd-c ai-c rg-8 bw-1 bs-s bcr-f5f6f6 r-8 bc-w c-dt h:bc-py h:c-w tn-all-3" title="<?=$file['name']?>">
-                                    <div class="d-f w-a>svg h-48px>svg se-cc>svg se-cc|pa">
+                                    <div class="d-f w-a>svg h-48px>svg se-cc>svg se-cc_pa">
                                         <?if(!empty($file['svg'])):?>
                                             <?=$file['svg']?>
                                         <?else:?>
@@ -102,7 +122,7 @@ $order = &$arResult['order'];
     <?endif;?>
     
     <?if($arResult['showResult'] == 'y'):?>
-        <div class="w-100 bc-w p-16 r-12 f-14">
+        <div class="w-100 bc-e8f0ff p-16 r-12 f-14 blw-8 bls-s bcr-py">
             <div class="<?=comp::get('row')?> rg-16">
                 <div class="w-100 <?=comp::get("setcol")?> ftw-6 d-f cg-16">
                     <div class="fg-1">Результаты</div>
@@ -119,8 +139,8 @@ $order = &$arResult['order'];
                         <div class="d-f fw-w mi--4 rg-16">
                             <?foreach($order['fileRes'] as $file):?>
                                 <div class="w-100 w-4/12 sm:w-3/12 md:w-2/12 lg:w-3/12 xxl:w-2/12 pix-8 fg-0 fs-0">
-                                    <a href="<?=$file['src']?>" class="w-100 h-100 pix-12 pby-16 d-f fd-c ai-c rg-8 bw-1 bs-s bcr-f5f6f6 r-8 bc-w c-dt h:bc-py h:c-w tn-all-3" title="<?=$file['name']?>">
-                                        <div class="d-f w-a>svg h-48px>svg se-cc>svg se-cc|pa"><?=$file['svg']?></div>
+                                    <a href="<?=$file['src']?>" class="w-100 h-100 pix-12 pby-16 d-f fd-c ai-c rg-8 bw-1 bs-s bcr-f5f6f6 r-8 c-dt h:bc-py h:c-w tn-all-3" title="<?=$file['name']?>">
+                                        <div class="d-f w-a>svg h-48px>svg se-cc>svg se-cc_pa"><?=$file['svg']?></div>
                                         <div class="w-100 f-10 of-h ws-nw of-h to-e"><?=$file['name']?></div>
                                     </a>
                                 </div>

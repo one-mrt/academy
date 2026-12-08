@@ -139,6 +139,22 @@ class lang_academy extends CModule {
             'GetUserTypeDescription'
         );
 
+        $eventManager->registerEventHandler(
+            'main',
+            'OnUserTypeBuildList',
+            $this->MODULE_ID,
+            'Lang\\Academy\\Iblock\\Property\\CustomUserTypeElement',
+            'GetUserTypeDescription'
+        );
+
+        $eventManager->registerEventHandler(
+            'main',
+            'OnUserTypeBuildList',
+            $this->MODULE_ID,
+            'Lang\\Academy\\Iblock\\Property\\CustomUserTypeSection',
+            'GetUserTypeDescription'
+        );
+
         // EventManager::getInstance()->registerEventHandler(
         //     Bitrix\Iblock\Elements\ElementLangReviewTable::class,
         //     DataManager::EVENT_ON_BEFORE_ADD,
@@ -220,6 +236,22 @@ class lang_academy extends CModule {
             'OnIBlockPropertyBuildList',
             $this->MODULE_ID,
             'Lang\\Academy\\PropertyPaySystem',
+            'GetUserTypeDescription'
+        );
+
+        $eventManager->unRegisterEventHandler(
+            'main',
+            'OnUserTypeBuildList',
+            $this->MODULE_ID,
+            'Lang\\Academy\\Iblock\\Property\\CustomUserTypeElement',
+            'GetUserTypeDescription'
+        );
+
+        $eventManager->unRegisterEventHandler(
+            'main',
+            'OnUserTypeBuildList',
+            $this->MODULE_ID,
+            'Lang\\Academy\\Iblock\\Property\\CustomUserTypeSection',
             'GetUserTypeDescription'
         );
 

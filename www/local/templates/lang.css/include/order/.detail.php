@@ -171,7 +171,7 @@ $offerResult = [];
             </div>
         <?endif;?>
     
-        <div class="lang-offer--content w-100">
+        <div class="lang-offer--content w-100 xl:spt-120^hm" id="LangOfferList">
             <?$offerResult = $APPLICATION->IncludeComponent(
                 "lang:order.offer", "",
                 [

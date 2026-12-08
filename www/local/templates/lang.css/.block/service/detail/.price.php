@@ -13,7 +13,7 @@ if(!empty($priceTitle) && !empty($priceTitle->getId())):
 
     if(!empty($priceRow) && !empty($priceRow->getIdList())):
         $priceList = Data::getElementsObject($langText, [
-            'select' => ['NAME', 'IBLOCK_SECTION_ID', 'text'],
+            'select' => ['NAME', 'IBLOCK_SECTION_ID', 'text', 'link.VALUE'],
             'filter' => ['IBLOCK_SECTION_ID' => $priceRow->getIdList()]
         ]);
         $indexRow = 0;
@@ -90,8 +90,13 @@ if(!empty($priceTitle) && !empty($priceTitle->getId())):
                                             <?if(in_array($row->getId(), $priceList->getIblockSectionIdList())):?>
                                                 <div class="lang-price--description w-100 d-n d-f fd-c rg-12 pix-24 md:pix-24 xl:pix-32 pb-24 md:pb-24 xl:pb-32">
                                                     <?foreach($priceList as $price):?>
-                                                        <?if($price->getIblockSectionId() == $row->getId()):?>
-                                                            <div class="w-100" <?=Data::iblockElementEditAddId($price)?>>
+                                                        <?if($price->getIblockSectionId() == $row->getId()):
+                                                            $link = null;
+                                                            if($price->getLink()) {
+                                                                $link = $price->getLink()->getValue();
+                                                            }
+                                                            ?>
+                                                            <<?=!empty($link) ? "a href=\"{$link}\" class=\"w-100 tdt-1 tuo-4 tdc-i tdl-u\"" : 'div class="w-100"'?> <?=Data::iblockElementEditAddId($price)?>>
                                                                 <div class="<?=$modRow?>">
                                                                     <div class="<?=$modColName?> <?=comp::get("setcol")?> d-f cg-12 lh-1">
                                                                         <div class="f-12 xl:f-14 tt-l ftw-5 pl-24 md:pl-24 xl:pl-32"><?=$price->getName()?></div>
@@ -103,7 +108,7 @@ if(!empty($priceTitle) && !empty($priceTitle->getId())):
                                                                         </div>
                                                                     <?endforeach?>
                                                                 </div>
-                                                            </div>
+                                                            </<?=!empty($link) ? "a" : 'div'?>>
                                                         <?endif?>
                                                     <?endforeach?>
                                                 </div>

@@ -31,6 +31,26 @@ Loader::includeModule('lang.academy');
 // =========================
 
 
+$langService = "LangService{$lang}";
+$langExample = "LangExample{$lang}";
+$langReview = "LangReview{$lang}";
+
+$service = Data::getSectionObject("LangService", ['select' => ['ID'], 'filter' => ['CODE' => 'diplomnaya-rabota']]);
+echo $service->getId();
+
+
+$service = Data::getSectionsObject($langService, [
+    'select' => [
+        'NAME', 'UF_BAN', 'UF_SUM', 'UF_TIME', 'UF_ORIG', 'UF_GOST', 'UF_DOR',
+        'UF_SRAV', 'UF_EDGE', 'UF_PRICE', 'UF_REV', 'UF_EXM', 'UF_STEP', 'UF_EDG',
+        'UF_UNQ', 'UF_SEO', 'UF_FAQ', 'UF_ART'
+    ],
+    'filter' => ['CODE' => 'diplomnaya-rabota']
+]);
+
+$service->getName();
+
+
 // $messageId = \CIMChat::AddMessage([
 //     'TO_CHAT_ID'   => "154",
 //     'FROM_USER_ID' => 1,
@@ -148,12 +168,12 @@ Loader::includeModule('lang.academy');
 // );
 
 
-$reviewTable = Data::getTableString('LangReview')
-    ::createObject()
-    ->setName('Тест')
-    ->set('ur', 1)
-    ->set('score', 1)
-    ->set('uo', 1);
+// $reviewTable = Data::getTableString('LangReview')
+//     ::createObject()
+//     ->setName('Тест')
+//     ->set('ur', 1)
+//     ->set('score', 1)
+//     ->set('uo', 1);
 
 
     // "LangOrderOffer";
@@ -185,19 +205,19 @@ $cutoff = DateTime::createFromPhp(
 ?>
 <?
 // echo floatval("1");
-include_once 'CssNumericValue.php';
-// include_once 'CssNumericValueParser.php';
-include_once 'CssNumericValueParserTests.php';
-include_once 'CssNumeric.php';
-// include_once 'CssValueParser.php';
-include_once 'CssValueParserTest.php';
-include_once 'CssValueParser_1.php';
-// include_once 'csspars.php';
-include_once 'css.php';
-include_once 'css2.php';
-include_once 'CssValue.php';
-include_once 'y.php';
-include_once 'ParserYC.php';
+// include_once 'CssNumericValue.php';
+// // include_once 'CssNumericValueParser.php';
+// include_once 'CssNumericValueParserTests.php';
+// include_once 'CssNumeric.php';
+// // include_once 'CssValueParser.php';
+// include_once 'CssValueParserTest.php';
+// include_once 'CssValueParser_1.php';
+// // include_once 'csspars.php';
+// include_once 'css.php';
+// include_once 'css2.php';
+// include_once 'CssValue.php';
+// include_once 'y.php';
+// include_once 'ParserYC.php';
 
 
 $testCss = [
@@ -503,7 +523,7 @@ $testCss = [
 ];
 
 
-echo '<div class="d-f mr--8 ml--8 f-12">';
+// echo '<div class="d-f mr--8 ml--8 f-12">';
     // echo '<div class="xl:w-a pix-16">';
     //     $start = microtime( true );
     //     echo '<h2>Grok</h2>';
@@ -532,136 +552,136 @@ echo '<div class="d-f mr--8 ml--8 f-12">';
     //     echo "<p>{$diff}</p>";
     // echo '</div>';
 
-    echo '<div class="xl:w-a pix-16">';
-        $start = microtime( true );
-        echo '<h2>Grok 2</h2>';
-        foreach($testCss as $mod => $natur) {
-            // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
-            // $v = CssNumericValue::parse($mod);
-            // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
+    // echo '<div class="xl:w-a pix-16">';
+    //     $start = microtime( true );
+    //     echo '<h2>Grok 2</h2>';
+    //     foreach($testCss as $mod => $natur) {
+    //         // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+    //         // $v = CssNumericValue::parse($mod);
+    //         // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
 
-            $param = null;
-            if($mod == 'r_d') {
-                $param = [
-                    "value" => [
-                        ["default" => "inherit", "prefix" => "i"],
-                        ["default" => "row", "prefix" => "r"],
-                        ["default" => "column", "prefix" => "c"],
-                        ["default" => "dense", "prefix" => "d"]
-                    ]
-                ];
-            }
-            $cs = new CssValue();
-            $v = $cs->parse($mod, $param);
-            $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
-            $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
+    //         $param = null;
+    //         if($mod == 'r_d') {
+    //             $param = [
+    //                 "value" => [
+    //                     ["default" => "inherit", "prefix" => "i"],
+    //                     ["default" => "row", "prefix" => "r"],
+    //                     ["default" => "column", "prefix" => "c"],
+    //                     ["default" => "dense", "prefix" => "d"]
+    //                 ]
+    //             ];
+    //         }
+    //         $cs = new CssValue();
+    //         $v = $cs->parse($mod, $param);
+    //         $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+    //         $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
 
-            echo "<pre {$border}>";
-            // echo "\nТест #{$f['num']}\n";
-            echo "  Вход:       {$mod}\n";
-            echo "  Ожидалось:  {$natur}\n";
-            echo "  Получено:   {$v}\n";
-            echo "  Правильно:  {$valid}\n";
-            echo '</pre>';
-        }
-        $diff = sprintf( '%.6f sec.', microtime( true ) - $start );
-        echo "<p>Grok - {$diff}</p>";
-    echo '</div>';
+    //         echo "<pre {$border}>";
+    //         // echo "\nТест #{$f['num']}\n";
+    //         echo "  Вход:       {$mod}\n";
+    //         echo "  Ожидалось:  {$natur}\n";
+    //         echo "  Получено:   {$v}\n";
+    //         echo "  Правильно:  {$valid}\n";
+    //         echo '</pre>';
+    //     }
+    //     $diff = sprintf( '%.6f sec.', microtime( true ) - $start );
+    //     echo "<p>Grok - {$diff}</p>";
+    // echo '</div>';
 
-    echo '<div class="xl:w-a pix-16">';
-        $start = microtime( true );
-        echo '<h2>Яндекс</h2>';
-        foreach($testCss as $mod => $natur) {
-            // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
-            // $v = CssNumericValue::parse($mod);
-            // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
+    // echo '<div class="xl:w-a pix-16">';
+    //     $start = microtime( true );
+    //     echo '<h2>Яндекс</h2>';
+    //     foreach($testCss as $mod => $natur) {
+    //         // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+    //         // $v = CssNumericValue::parse($mod);
+    //         // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
 
-            $param = null;
-            if($mod == '100') {
-                $param = [
-                    "unit" => "%"
-                ];
-            }
+    //         $param = null;
+    //         if($mod == '100') {
+    //             $param = [
+    //                 "unit" => "%"
+    //             ];
+    //         }
 
-            if($mod == 'r_d') {
-                $param = [
-                    "value" => [
-                        ["default" => "inherit", "prefix" => "i"],
-                        ["default" => "row", "prefix" => "r"],
-                        ["default" => "column", "prefix" => "c"],
-                        ["default" => "dense", "prefix" => "d"]
-                    ]
-                ];
-            }
+    //         if($mod == 'r_d') {
+    //             $param = [
+    //                 "value" => [
+    //                     ["default" => "inherit", "prefix" => "i"],
+    //                     ["default" => "row", "prefix" => "r"],
+    //                     ["default" => "column", "prefix" => "c"],
+    //                     ["default" => "dense", "prefix" => "d"]
+    //                 ]
+    //             ];
+    //         }
 
-            $css = new ParserY();
-            $v = $css->parse($mod, $param);
-            $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
-            $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
+    //         $css = new ParserY();
+    //         $v = $css->parse($mod, $param);
+    //         $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+    //         $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
 
-            echo "<pre {$border}>";
-            // echo "\nТест #{$f['num']}\n";
-            echo "  Вход:       {$mod}\n";
-            echo "  Ожидалось:  {$natur}\n";
-            echo "  Получено:   {$v}\n";
-            echo "  Правильно:  {$valid}\n";
-            echo '</pre>';
-        }
-        $yan = sprintf( '%.6f sec.', microtime( true ) - $start );
-        echo "<p>Яндекс - {$yan}</p>";
-    echo '</div>';
+    //         echo "<pre {$border}>";
+    //         // echo "\nТест #{$f['num']}\n";
+    //         echo "  Вход:       {$mod}\n";
+    //         echo "  Ожидалось:  {$natur}\n";
+    //         echo "  Получено:   {$v}\n";
+    //         echo "  Правильно:  {$valid}\n";
+    //         echo '</pre>';
+    //     }
+    //     $yan = sprintf( '%.6f sec.', microtime( true ) - $start );
+    //     echo "<p>Яндекс - {$yan}</p>";
+    // echo '</div>';
 
-    echo '<div class="xl:w-a pix-16">';
-        $start = microtime( true );
-        echo '<h2>Общий</h2>';
-        foreach($testCss as $mod => $natur) {
-            // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
-            // $v = CssNumericValue::parse($mod);
-            // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
+    // echo '<div class="xl:w-a pix-16">';
+    //     $start = microtime( true );
+    //     echo '<h2>Общий</h2>';
+    //     foreach($testCss as $mod => $natur) {
+    //         // $valid = CssNumericValue::isValid($mod) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+    //         // $v = CssNumericValue::parse($mod);
+    //         // echo "Значение модификатора: ", $mod, " Эталон: ", $natur, " Выход: <b>",  $v, '</b><br>'; // clamp(16px, 2.67px + 1.11vw, 24px)
 
-            $param = null;
-            if($mod == '100') {
-                $param = [
-                    "unit" => "%"
-                ];
-            }
+    //         $param = null;
+    //         if($mod == '100') {
+    //             $param = [
+    //                 "unit" => "%"
+    //             ];
+    //         }
 
-            if($mod == 'r_d') {
-                $param = [
-                    "value" => [
-                        ["default" => "inherit", "prefix" => "i"],
-                        ["default" => "row", "prefix" => "r"],
-                        ["default" => "column", "prefix" => "c"],
-                        ["default" => "dense", "prefix" => "d"]
-                    ]
-                ];
-            } elseif($mod == 'all_3s') {
-                $param = [
-                    "type" => "mixed",
-                    "value" => [
-                        ["default" => "inherit", "prefix" => "i"],
-                        ["default" => "auto", "prefix" => "a"]
-                    ]
-                ];
-            }
+    //         if($mod == 'r_d') {
+    //             $param = [
+    //                 "value" => [
+    //                     ["default" => "inherit", "prefix" => "i"],
+    //                     ["default" => "row", "prefix" => "r"],
+    //                     ["default" => "column", "prefix" => "c"],
+    //                     ["default" => "dense", "prefix" => "d"]
+    //                 ]
+    //             ];
+    //         } elseif($mod == 'all_3s') {
+    //             $param = [
+    //                 "type" => "mixed",
+    //                 "value" => [
+    //                     ["default" => "inherit", "prefix" => "i"],
+    //                     ["default" => "auto", "prefix" => "a"]
+    //                 ]
+    //             ];
+    //         }
 
-            $css = new CssYC();
-            $v = $css->parse($mod, $param);
-            $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
-            $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
+    //         $css = new CssYC();
+    //         $v = $css->parse($mod, $param);
+    //         $valid = ($v == $natur) ? '<b style="color:green">Да</b>' : '<b style="color:red">Нет</b>';
+    //         $border = ($v == $natur) ? 'style="border: 2px solid green;"' : 'style="border: 2px solid red;"';
 
-            echo "<pre {$border}>";
-            // echo "\nТест #{$f['num']}\n";
-            echo "  Вход:       {$mod}\n";
-            echo "  Ожидалось:  {$natur}\n";
-            echo "  Получено:   {$v}\n";
-            echo "  Правильно:  {$valid}\n";
-            echo '</pre>';
-        }
-        $old = sprintf( '%.6f sec.', microtime( true ) - $start );
-        $yc = $old / $yan;
-        echo "<p>Общий Яндекс - Claude - {$old} - {$yc}</p>";
-    echo '</div>';
+    //         echo "<pre {$border}>";
+    //         // echo "\nТест #{$f['num']}\n";
+    //         echo "  Вход:       {$mod}\n";
+    //         echo "  Ожидалось:  {$natur}\n";
+    //         echo "  Получено:   {$v}\n";
+    //         echo "  Правильно:  {$valid}\n";
+    //         echo '</pre>';
+    //     }
+    //     $old = sprintf( '%.6f sec.', microtime( true ) - $start );
+    //     $yc = $old / $yan;
+    //     echo "<p>Общий Яндекс - Claude - {$old} - {$yc}</p>";
+    // echo '</div>';
 
     /*echo '<div class="xl:w-a pix-16">';
         $start = microtime( true );
@@ -743,7 +763,7 @@ echo '<div class="d-f mr--8 ml--8 f-12">';
         }
     echo '</div>';*/
 
-echo '</div>';
+// echo '</div>';
 
 
 

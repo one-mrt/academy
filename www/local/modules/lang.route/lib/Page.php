@@ -50,19 +50,36 @@ final class Page extends Controller {
         return $this->renderView("{$documentRoot}/service/index.php", [], true);
     }
 
-    public function detailAction()
+    public function sectionServiceAction()
+    {
+        $section = htmlspecialcharsbx($_REQUEST['section']);
+        $siteTemplatePath = SITE_TEMPLATE_PATH;
+        $service = Util::getSectionObject("LangService", ['select' => ['ID'], 'filter' => ['CODE' => $section]]);
+
+        if(!empty($service)) {
+            $urlServiceDetail = "/service/.detail.section.php";
+        } else {
+           $urlServiceDetail = "{$siteTemplatePath}/page/404.php";
+        }
+
+        return $this->renderView($urlServiceDetail, ['section' => $section], true);
+    }
+
+    public function detailServiceAction()
     {
         $code = htmlspecialcharsbx($_REQUEST['code']);
+        $section = htmlspecialcharsbx($_REQUEST['section']);
         $siteTemplatePath = SITE_TEMPLATE_PATH;
-        $serviceList = Util::getElementsObject("LangService", ['select' => ['ID'], 'filter' => ['CODE' => $code]]);
+        $service = Util::getElementObject("LangService", ['ID'], ['CODE' => $code]);
+        $serviceS = Util::getSectionObject("LangService", ['select' => ['ID'], 'filter' => ['CODE' => $section]]);
 
-        if(!empty($serviceList) && !empty($serviceList->getIdList())) {
+        if(!empty($service) && !empty($serviceS)) {
             $urlServiceDetail = "/service/.detail.php";
         } else {
            $urlServiceDetail = "{$siteTemplatePath}/page/404.php";
         }
 
-        return $this->renderView($urlServiceDetail, ['code' => $code], true);
+        return $this->renderView($urlServiceDetail, ['code' => $code, 'section' => $section], true);
     }
 
     public function detailExpertAction()

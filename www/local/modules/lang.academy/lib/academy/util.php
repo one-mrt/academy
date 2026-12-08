@@ -203,6 +203,38 @@ class Util {
             }
         }
     }
+
+    /**
+     * Склоняет слово по числительному.
+     *
+     * @param int $number Число
+     * @param string $word1 Форма для 1 (например, "отзыв")
+     * @param string $word2 Форма для 2–4 (например, "отзыва")
+     * @param string $word3 Форма для 5–20 и для чисел, оканчивающихся на 5–9/0 (например, "отзывов")
+     * @return string Склоненное слово с числом
+     */
+    public static function pluralize(int $number, string $word1, string $word2, string $word3): string
+    {
+        $abs = abs($number);
+        $lastDigit = $abs % 10;
+        $lastTwoDigits = $abs % 100;
+
+        // Исключения для 11–19: всегда форма word3
+        if ($lastTwoDigits >= 11 && $lastTwoDigits <= 19) {
+            return "{$word3}";
+        }
+
+        switch ($lastDigit) {
+            case 1:
+                return "{$word1}";
+            case 2:
+            case 3:
+            case 4:
+                return "{$word2}";
+            default:
+                return "{$word3}";
+        }
+    }
 }
 
 ?>

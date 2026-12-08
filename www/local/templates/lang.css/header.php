@@ -56,7 +56,7 @@ $user = CurrentUser::get();
     <body class="w-100 mnh-100 d-f fd-c jc-b fg-1 sb-s ai-c m-0 p-0 c-dt lh-n bc-F4F4FD" id="lang-body--scroll-top">
         <?//echo '<pre>', print_r($user->getUserGroups(), 1), '</pre>'?>
         
-        <?if(in_array(13, $user->getUserGroups()) || in_array(0, $user->getUserGroups())):?><section class="w-100"><?$app->ShowPanel()?></section><?endif;?>
+        <?if(in_array(13, $user->getUserGroups()) || in_array(1, $user->getUserGroups())):?><section class="w-100"><?$app->ShowPanel()?></section><?endif;?>
 
         <?if($page == '/'):?><h1 class="d-n"><?=$app->ShowTitle(false)?></h1><?endif;?>
 

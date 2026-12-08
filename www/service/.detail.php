@@ -8,6 +8,7 @@
         "AREA_FILE_SUFFIX" => "inc",
         "EDIT_TEMPLATE" => "",
         "PATH" => '/service/.detail.php',
+        "section" => $section,
         "code" => $code
     ],
     false,
